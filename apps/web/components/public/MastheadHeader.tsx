@@ -376,6 +376,20 @@ export default function MastheadHeader() {
                       Conventions &amp; Documentaries
                     </div>
                     <Link
+                      href="/jalsa-radio"
+                      onClick={() => setActiveDropdown(null)}
+                      className="flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-bg text-ink hover:text-teal transition-colors normal-case"
+                    >
+                      <div>
+                        <div className="font-semibold flex items-center gap-1.5">
+                          <span>Jalsa Radio 102.5 FM</span>
+                          <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+                        </div>
+                        <div className="text-[11px] text-ink-muted font-sans">From MKAN Radio to 25km wireless engine</div>
+                      </div>
+                      <span className="text-[9px] bg-rose-50 text-rose-700 px-2 py-0.5 rounded-md font-bold uppercase">On-Air</span>
+                    </Link>
+                    <Link
                       href="/editions/2026"
                       onClick={() => setActiveDropdown(null)}
                       className="flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-bg text-ink hover:text-teal transition-colors normal-case"
@@ -563,6 +577,17 @@ export default function MastheadHeader() {
                   Media &amp; Archives
                 </div>
                 <div className="pl-2 space-y-1">
+                  <Link
+                    href="/jalsa-radio"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-surface-muted text-xs font-bold text-teal"
+                  >
+                    <span className="flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+                      <span>Jalsa Radio (FM 102.5 / 104.5)</span>
+                    </span>
+                    <span className="text-[9px] bg-rose-50 text-rose-700 px-1.5 py-0.5 rounded font-extrabold uppercase">Live</span>
+                  </Link>
                   <Link
                     href="/speeches"
                     onClick={() => setIsMobileMenuOpen(false)}

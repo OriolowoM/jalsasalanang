@@ -117,6 +117,12 @@ export default function EditorialFooter() {
                   Photography &amp; Video Galleries
                 </Link>
               </li>
+              <li>
+                <Link href="/jalsa-radio" className="text-lime hover:underline font-bold transition-colors flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping" />
+                  <span>Jalsa Radio 102.5 FM (Story &amp; Live)</span>
+                </Link>
+              </li>
             </ul>
           </div>
 

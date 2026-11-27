@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useMemo } from "react";
+import Link from "next/link";
 import {
   Play,
   Pause,
@@ -444,26 +445,37 @@ export default function SoundOfJalsaCard() {
           )}
         </div>
 
-        {/* Card Footer: Radio Pack & Organizers ZIP download */}
-        {JALSA_JINGLES_2026.promoPackZipUrl && (
-          <div className="px-6 sm:px-8 py-4 bg-[#002222] border-t border-[#024542] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#a0c5b8]">
-            <div className="flex items-center gap-2">
-              <Archive className="w-4 h-4 text-[#c5a049]" />
-              <span>
-                <strong>Organizers &amp; Radio Promo Pack:</strong> Includes all 4 languages in high-fidelity broadcast MP3.
-              </span>
-            </div>
-
-            <a
-              href={JALSA_JINGLES_2026.promoPackZipUrl}
-              download="72nd-Jalsa-Salana-Nigeria-2026-Official-Jingles-Pack.zip"
-              className="inline-flex items-center gap-1.5 font-bold text-[#e6c97a] hover:text-white transition underline underline-offset-2 shrink-0 min-h-[36px]"
-            >
-              <Download className="w-3.5 h-3.5" />
-              Download All 4 (ZIP · 10.6 MB)
-            </a>
+        {/* Card Footer: Radio Pack & Organizers ZIP download + Jalsa Radio Story */}
+        <div className="px-6 sm:px-8 py-4 bg-[#002222] border-t border-[#024542] flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-[#a0c5b8]">
+          <div className="flex items-center gap-2">
+            <Archive className="w-4 h-4 text-[#c5a049]" />
+            <span>
+              <strong>Organizers &amp; Radio Promo Pack:</strong> All 4 languages in high-fidelity broadcast MP3.
+            </span>
           </div>
-        )}
+
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/jalsa-radio"
+              className="inline-flex items-center gap-1.5 font-bold text-[#b0e892] hover:text-white transition group"
+            >
+              <Radio className="w-3.5 h-3.5 text-rose-400 animate-pulse" />
+              <span>Story of Jalsa Radio (25km &amp; 4 Booths)</span>
+              <span className="text-[10px] bg-rose-900/60 text-rose-300 px-1.5 py-0.5 rounded border border-rose-700/50">History</span>
+            </Link>
+
+            {JALSA_JINGLES_2026.promoPackZipUrl && (
+              <a
+                href={JALSA_JINGLES_2026.promoPackZipUrl}
+                download="72nd-Jalsa-Salana-Nigeria-2026-Official-Jingles-Pack.zip"
+                className="inline-flex items-center gap-1.5 font-bold text-[#e6c97a] hover:text-white transition underline underline-offset-2 shrink-0 min-h-[36px]"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Download All 4 (ZIP · 10.6 MB)
+              </a>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );
