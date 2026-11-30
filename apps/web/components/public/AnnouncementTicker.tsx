@@ -41,6 +41,14 @@ export default function AnnouncementTicker({
         {/* Right: Date & Portal Links */}
         <div className="hidden md:flex items-center gap-4 text-gray-300 flex-shrink-0">
           <Link 
+            href="/press-release" 
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-white hover:text-gold bg-emerald-700/50 hover:bg-emerald-700 px-2.5 py-0.5 rounded border border-emerald-500/40 transition-colors shadow-sm"
+          >
+            <span>📰 Press Release</span>
+            <ChevronRight className="w-3 h-3 text-gold" />
+          </Link>
+          <span className="text-gray-600">|</span>
+          <Link 
             href="/registration" 
             className="inline-flex items-center gap-1 text-[11px] font-semibold text-gold hover:text-white bg-gold/10 hover:bg-gold/20 px-2 py-0.5 rounded border border-gold/30 transition-colors"
           >

@@ -37,6 +37,22 @@ interface BroadcastTemplate {
 
 const PRESET_TEMPLATES: BroadcastTemplate[] = [
   {
+    id: 'press-release-72nd',
+    category: 'custom',
+    title: 'Official Press Release: 72nd Jalsa Salana Nigeria 2026',
+    hook: '📰 *OFFICIAL PRESS RELEASE:* 72nd Jalsa Salana Nigeria 2026 Announced',
+    takeaway: 'Ahmadiyya Muslim Community to hold 72nd Annual Convention on 18–20 Dec 2026 at Jamia Ahmadiyya Ilaro under the theme "Observing Justice and Human Rights: The Foundation for True Global Peace" and commencement of full operations at Minaret University, Ikirun.',
+    urlPath: '/press-release',
+  },
+  {
+    id: 'amir-press-conference-speech',
+    category: 'custom',
+    title: 'Historic Address by Amir Sahib: Observing Justice & Human Rights',
+    hook: '🎙️ *HISTORIC ADDRESS:* Keynote by Amir Alhaji Alatoye Folorunso Azeez',
+    takeaway: '“There can be no genuine peace without justice, and no respect for human rights where human dignity is treated as negotiable.” Full transcript delivered at National HQ Ojokoro.',
+    urlPath: '/speeches/press-conference-72nd-jalsa-salana-2026',
+  },
+  {
     id: 'huzur-sermon',
     category: 'programme',
     title: 'Live Friday Sermon of Hazrat Khalifatul Masih V (aba)',

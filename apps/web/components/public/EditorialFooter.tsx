@@ -76,6 +76,18 @@ export default function EditorialFooter() {
             </h4>
             <ul className="space-y-2.5 text-xs text-white/70 font-medium">
               <li>
+                <Link href="/press-release" className="text-lime font-bold hover:underline flex items-center justify-between">
+                  <span>📰 Official Press Release (72nd Jalsa)</span>
+                  <span className="text-[9px] bg-teal-600/50 text-lime font-bold px-1.5 py-0.5 rounded">New</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/speeches/press-conference-72nd-jalsa-salana-2026" className="text-white hover:text-lime transition-colors flex items-center justify-between">
+                  <span>Amir Sahib&apos;s Press Conference Address</span>
+                  <span className="text-[9px] bg-teal-600/50 text-lime font-bold px-1.5 py-0.5 rounded">Address</span>
+                </Link>
+              </li>
+              <li>
                 <Link href="/registration" className="text-lime font-bold hover:underline flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-lime animate-ping"></span>
                   Registration &amp; Tags Hub 2026

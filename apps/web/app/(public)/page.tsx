@@ -1,6 +1,7 @@
 import React from 'react';
 import { getArticles, getEditions, getCurrentEdition, getSpeeches, getGalleries } from '@/lib/api';
 import HeroSection from '@/components/public/HeroSection';
+import PressReleaseSpotlight from '@/components/public/PressReleaseSpotlight';
 import LiveProgrammeStrip from '@/components/public/programme/LiveProgrammeStrip';
 import CountdownSection from '@/components/public/CountdownSection';
 import RegistrationShowcase from '@/components/public/RegistrationShowcase';
@@ -54,6 +55,9 @@ export default async function HomePage() {
     <div>
       {/* 1. Large Featured Story & Secondary Featured Section */}
       <HeroSection heroArticle={heroArticle} secondaryArticles={secondaryArticles} />
+
+      {/* Official 72nd Jalsa Salana Press Release & Amir Sahib's Address Spotlight */}
+      <PressReleaseSpotlight />
 
       {/* Live "Happening Now & Up Next" Session Strip */}
       <LiveProgrammeStrip />

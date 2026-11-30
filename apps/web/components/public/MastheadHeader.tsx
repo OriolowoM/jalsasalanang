@@ -70,6 +70,13 @@ export default function MastheadHeader() {
               </span>
             </div>
             <div className="flex items-center gap-2 sm:gap-4 text-[10px] font-display tracking-widest text-white/80 flex-shrink-0">
+              <Link
+                href="/press-release"
+                className="hidden sm:inline-flex items-center gap-1 text-[9px] sm:text-[10px] text-lime hover:text-white bg-teal/30 hover:bg-teal/50 px-2 sm:px-2.5 py-0.5 rounded-full border border-teal/40 transition-colors uppercase font-bold tracking-wider"
+              >
+                <span>📰 Press Release</span>
+              </Link>
+              <span className="hidden sm:inline text-white/20">|</span>
               <Link href="/live-feed" className="hidden xs:flex items-center gap-1.5 text-white hover:text-lime transition-colors">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
                 <span className="font-sans font-bold uppercase tracking-wider text-[10px] text-red-300">Live</span>
@@ -202,8 +209,32 @@ export default function MastheadHeader() {
                 {activeDropdown === 'blog' && (
                   <div className="absolute top-full left-0 w-80 bg-white border border-surface-border/60 rounded-2xl shadow-soft-lg p-3 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
                     <div className="text-[10px] uppercase font-display text-teal px-3 py-1.5 font-bold border-b border-surface-border/40 mb-1">
-                      Official Blog Categories
+                      Official Blog &amp; Press
                     </div>
+                    <Link
+                      href="/press-release"
+                      onClick={() => setActiveDropdown(null)}
+                      className="flex items-center justify-between p-2.5 rounded-xl bg-teal-50/70 hover:bg-teal-50 text-teal-900 transition-colors border border-teal-100"
+                    >
+                      <div>
+                        <div className="font-bold normal-case flex items-center gap-1.5">
+                          <span>Official Press Release (72nd Jalsa)</span>
+                          <span className="text-[9px] bg-emerald-600 text-white font-bold px-1.5 py-0.2 rounded">New</span>
+                        </div>
+                        <div className="text-[10px] text-teal-700 font-sans normal-case">Justice &amp; Human Rights Theme Declaration</div>
+                      </div>
+                    </Link>
+                    <Link
+                      href="/speeches/press-conference-72nd-jalsa-salana-2026"
+                      onClick={() => setActiveDropdown(null)}
+                      className="flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-bg text-ink hover:text-teal transition-colors"
+                    >
+                      <div>
+                        <div className="font-semibold normal-case">Amir Sahib&apos;s Press Conference Address</div>
+                        <div className="text-[10px] text-ink-muted font-sans normal-case">Delivered at Ojokoro National HQ</div>
+                      </div>
+                      <span className="text-[9px] bg-gold/20 text-[#003333] font-bold px-1.5 py-0.5 rounded">Address</span>
+                    </Link>
                     <Link
                       href="/blog"
                       onClick={() => setActiveDropdown(null)}
@@ -460,6 +491,27 @@ export default function MastheadHeader() {
                   Open Portal
                 </span>
               </Link>
+
+              {/* Press Release & Speech Quick Cards on Mobile */}
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  href="/press-release"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="p-3 rounded-xl bg-forest-900 text-white flex flex-col justify-between border border-teal/30 hover:border-lime/50 transition-colors"
+                >
+                  <span className="text-[9px] uppercase font-bold text-lime tracking-wider">Official Press Release</span>
+                  <span className="text-xs font-bold mt-1 line-clamp-1">72nd Jalsa Theme</span>
+                </Link>
+
+                <Link
+                  href="/speeches/press-conference-72nd-jalsa-salana-2026"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="p-3 rounded-xl bg-[#003333] text-white flex flex-col justify-between border border-[#c5a049]/40 hover:border-[#c5a049] transition-colors"
+                >
+                  <span className="text-[9px] uppercase font-bold text-[#c5a049] tracking-wider">Amir&apos;s Address</span>
+                  <span className="text-xs font-bold mt-1 line-clamp-1">Full Speech</span>
+                </Link>
+              </div>
 
               <Link
                 href="/"
