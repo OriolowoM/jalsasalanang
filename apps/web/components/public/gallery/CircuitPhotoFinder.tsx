@@ -35,7 +35,7 @@ const SPOTLIGHT_DATA: SpotlightItem[] = [
     title: "AMJN First Class & Doctorate Academic Merit Honorees",
     subtitle: "72nd Annual Convention Academic Excellence Recognition",
     description:
-      "Honoring undergraduate First Class graduates, PhD inductees, and national distinction scholars from circuits across Nigeria. Presented by Amir Sahib on Saturday afternoon at the Main Marquee.",
+      "Honoring undergraduate First Class graduates, PhD inductees, and national distinction scholars from circuits across Nigeria. Presented by Respected Amir Sahib on Saturday afternoon at the Main Marquee.",
     image: "/images/jalsa_gallery/jalsa-amir-gift-presentation.jpg",
     location: "Main Convention Marquee, Jamia Ilaro",
     tags: ["Academic Merit", "AMJN Awards", "Graduates", "Education"],

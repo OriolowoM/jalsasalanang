@@ -158,7 +158,7 @@ export default function PressReleaseSpotlight() {
                 href="/speeches/press-conference-72nd-jalsa-salana-2026"
                 className="inline-flex items-center space-x-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-[#c5a049]/40 text-white text-xs sm:text-sm font-bold transition-all active:scale-95"
               >
-                <span>Read Amir Sahib's Full Speech</span>
+                <span>Read Respected Amir Sahib's Full Speech</span>
                 <ArrowRight className="w-4 h-4 text-[#c5a049]" />
               </Link>
 

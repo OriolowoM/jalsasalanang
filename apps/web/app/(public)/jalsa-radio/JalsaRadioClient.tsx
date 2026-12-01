@@ -54,7 +54,7 @@ const RADIO_GALLERY: PhotoItem[] = [
   },
   {
     src: '/images/jalsa-radio/amir-sahib-jalsa-radio-desk.jpg',
-    title: 'Amir Sahib at the Jalsa Radio Studio (2025)',
+    title: 'Respected Amir Sahib at the Jalsa Radio Studio (2025)',
     caption:
       'The Respected Amir Sahib, Alhaji Alatoye Folorunso Azeez, visiting Jalsa Radio during Jalsa Salana Nigeria 2025, seated before the live microphones and audio console.',
     era: 'Jalsa Salana 2025',
@@ -64,7 +64,7 @@ const RADIO_GALLERY: PhotoItem[] = [
     src: '/images/jalsa-radio/amir-sahib-live-broadcast.jpg',
     title: 'Live On-Air Address to Thousands',
     caption:
-      'Through the airwaves, the spirit of Jalsa reached beyond the venue—uniting listeners wherever they were. Amir Sahib delivering an on-air message during Jalsa Salana Nigeria 2025.',
+      'Through the airwaves, the spirit of Jalsa reached beyond the venue—uniting listeners wherever they were. Respected Amir Sahib delivering an on-air message during Jalsa Salana Nigeria 2025.',
     era: 'Jalsa Salana 2025',
     category: 'amir-visit',
   },
@@ -78,10 +78,10 @@ const RADIO_GALLERY: PhotoItem[] = [
   },
   {
     src: '/images/jalsa-radio/nazim-conferring-with-amir-sahib.jpg',
-    title: 'Nazim Jalsa Radio Conferring with Amir Sahib',
+    title: 'A Staff Conferring with Respected Amir Sahib',
     caption:
-      'Engr. Adeagbo Mansur (Nazim Jalsa Radio) briefing Respected Amir Sahib on transmission telemetry, wireless PA nodes, and simultaneous translation operations.',
-    era: 'Leadership Inspection',
+      'A staff member of Jalsa Radio conferring with Respected Amir Sahib on studio operations, wireless PA nodes, and simultaneous translation broadcasts.',
+    era: 'Studio Visit',
     category: 'amir-visit',
   },
   {
@@ -96,7 +96,7 @@ const RADIO_GALLERY: PhotoItem[] = [
     src: '/images/jalsa-radio/amir-sahib-delegation-studio.jpg',
     title: 'Jama’at Leadership Delegation in the Studio',
     caption:
-      'Senior elders and dignitaries accompanying Amir Sahib during the official visit to the Jalsa Radio broadcast headquarters at the convention.',
+      'Senior elders and dignitaries accompanying Respected Amir Sahib during the official visit to the Jalsa Radio broadcast headquarters at the convention.',
     era: 'Official Delegation',
     category: 'amir-visit',
   },
@@ -470,7 +470,7 @@ export default function JalsaRadioClient() {
             <div className="lg:col-span-7 relative h-72 sm:h-96 lg:h-[460px] group cursor-pointer overflow-hidden">
               <Image
                 src="/images/jalsa-radio/amir-sahib-live-broadcast.jpg"
-                alt="Amir Sahib addressing listeners live through the Jalsa Radio microphone"
+                alt="Respected Amir Sahib addressing listeners live through the Jalsa Radio microphone"
                 fill
                 className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 sizes="(max-width: 1024px) 100vw, 60vw"
@@ -483,7 +483,7 @@ export default function JalsaRadioClient() {
                     src: '/images/jalsa-radio/amir-sahib-live-broadcast.jpg',
                     title: 'Live On-Air Address to Thousands',
                     caption:
-                      'Through the airwaves, the spirit of Jalsa reached beyond the venue. Amir Sahib delivering an on-air message broadcast live across Jamia Ilaro and surrounding towns.',
+                      'Through the airwaves, the spirit of Jalsa reached beyond the venue. Respected Amir Sahib delivering an on-air message broadcast live across Jamia Ilaro and surrounding towns.',
                     era: 'Live Broadcast',
                     category: 'amir-visit',
                   })
@@ -494,7 +494,7 @@ export default function JalsaRadioClient() {
                 <Maximize2 className="w-4 h-4 text-[#c5a049]" />
               </button>
               <div className="absolute bottom-4 left-4 text-xs font-display font-bold text-white bg-black/60 px-3 py-1 rounded-lg backdrop-blur-sm border border-white/10">
-                Amir Sahib on the Jalsa Radio Microphone
+                Respected Amir Sahib on the Jalsa Radio Microphone
               </div>
             </div>
 
@@ -511,7 +511,7 @@ export default function JalsaRadioClient() {
               </div>
 
               <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-                Seated at the studio console with delegates and youth engineers, Amir Sahib observed
+                Seated at the studio console with delegates and youth engineers, Respected Amir Sahib observed
                 first-hand how speeches delivered from the main marquee were translated in real-time
                 and relayed to over 25 remote duty zones—including the clinic, kitchen, and security
                 gates—guaranteeing that duty holders never missed the spiritual blessings of the
@@ -524,9 +524,9 @@ export default function JalsaRadioClient() {
                 </div>
                 <div>
                   <div className="font-display font-bold text-sm text-white">
-                    Alhaji Barrister Folorunso Alatoye Azeez
+                    Alhaji Alatoye Folorunso Azeez
                   </div>
-                  <div className="text-[11px] text-[#c5a049]">Amir, Ahmadiyya Muslim Jama’at Nigeria</div>
+                  <div className="text-[11px] text-[#c5a049]">Respected Amir Sahib, Ahmadiyya Muslim Jama’at Nigeria</div>
                 </div>
               </div>
             </div>
@@ -538,12 +538,12 @@ export default function JalsaRadioClient() {
               {
                 src: '/images/jalsa-radio/amir-sahib-jalsa-radio-desk.jpg',
                 title: 'Official Studio Inspection',
-                desc: 'Amir Sahib seated before the live condenser microphones and dual-channel monitors.',
+                desc: 'Respected Amir Sahib seated before the live condenser microphones and dual-channel monitors.',
               },
               {
                 src: '/images/jalsa-radio/nazim-conferring-with-amir-sahib.jpg',
-                title: 'Technical Briefing by Nazim',
-                desc: 'Engr. Adeagbo Mansur reviewing transmission coverage across Ogun State.',
+                title: 'A Staff of the Radio Conferring with Respected Amir Sahib',
+                desc: 'A staff member of Jalsa Radio conferring with Respected Amir Sahib during the studio visit.',
               },
               {
                 src: '/images/jalsa-radio/jalsa-radio-studio-frequencies.jpg',
@@ -977,7 +977,7 @@ export default function JalsaRadioClient() {
               {(
                 [
                   { id: 'all', label: 'All Photos (7)' },
-                  { id: 'amir-visit', label: 'Amir Sahib Visit (5)' },
+                  { id: 'amir-visit', label: 'Respected Amir Sahib Visit (5)' },
                   { id: 'historic', label: '2007 Origins' },
                   { id: 'studio', label: 'Studio Setup' },
                 ] as const

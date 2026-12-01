@@ -48,7 +48,7 @@ export default async function BlogPage(props: BlogPageProps) {
               Jalsa Salana Nigeria Blog
             </h1>
             <p className="text-base text-ink-muted font-sans mt-3 leading-relaxed">
-              Spiritual enlightenment, addresses by Amir Sahib, convention research papers, reflections, and official press reports — documented in chronological order.
+              Spiritual enlightenment, addresses by Respected Amir Sahib, convention research papers, reflections, and official press reports — documented in chronological order.
             </p>
           </div>
 

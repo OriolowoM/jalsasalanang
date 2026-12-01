@@ -97,7 +97,7 @@ const DEFAULT_ZONES: ZoneNode[] = [
     currentOccupancy: 120,
     maxCapacity: 180,
     mapCoordinates: { x: 48, y: 48, label: 'Central Stage' },
-    alternateNote: 'Official dais for Amir Sahib, Missionary In-Charge, scholars, guest royal fathers, and award presentations.',
+    alternateNote: 'Official dais for Respected Amir Sahib, Missionary In-Charge, scholars, guest royal fathers, and award presentations.',
   },
   {
     id: 'zone-clinic',

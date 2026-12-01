@@ -74,7 +74,7 @@ export default function EditorialCategoryTabs({ articles }: EditorialCategoryTab
               Explore Publication Columns
             </h2>
             <p className="text-sm sm:text-base text-ink-muted mt-2 max-w-2xl font-sans">
-              Spiritual treatises, addresses by Amir Sahib, historical lecture transcripts, and heartfelt reflections from 70+ editions of Jalsa Salana Nigeria.
+              Spiritual treatises, addresses by Respected Amir Sahib, historical lecture transcripts, and heartfelt reflections from 70+ editions of Jalsa Salana Nigeria.
             </p>
           </div>
 

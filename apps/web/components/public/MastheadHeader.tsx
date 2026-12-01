@@ -230,7 +230,7 @@ export default function MastheadHeader() {
                       className="flex items-center justify-between p-2.5 rounded-xl hover:bg-surface-bg text-ink hover:text-teal transition-colors"
                     >
                       <div>
-                        <div className="font-semibold normal-case">Amir Sahib&apos;s Press Conference Address</div>
+                        <div className="font-semibold normal-case">Respected Amir Sahib&apos;s Press Conference Address</div>
                         <div className="text-[10px] text-ink-muted font-sans normal-case">Delivered at Ojokoro National HQ</div>
                       </div>
                       <span className="text-[9px] bg-gold/20 text-[#003333] font-bold px-1.5 py-0.5 rounded">Address</span>

@@ -83,7 +83,7 @@ export default function EditorialFooter() {
               </li>
               <li>
                 <Link href="/speeches/press-conference-72nd-jalsa-salana-2026" className="text-white hover:text-lime transition-colors flex items-center justify-between">
-                  <span>Amir Sahib&apos;s Press Conference Address</span>
+                  <span>Respected Amir Sahib&apos;s Press Conference Address</span>
                   <span className="text-[9px] bg-teal-600/50 text-lime font-bold px-1.5 py-0.5 rounded">Address</span>
                 </Link>
               </li>

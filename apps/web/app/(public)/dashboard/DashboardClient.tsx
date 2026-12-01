@@ -145,7 +145,7 @@ export default function AttendeeDashboardPage() {
         time: '5:40 PM – 6:20 PM',
         session: 'Lecture One: Message from Hazrat Khalifatul Masih V (aba)',
         location: 'Main Convention Marquee',
-        highlight: 'Inaugural Address delivered by Amir Sahib Alhaji Alatoye Folorunso Azeez with Yoruba & Hausa translations.',
+        highlight: 'Inaugural Address delivered by Respected Amir Sahib Alhaji Alatoye Folorunso Azeez with Yoruba & Hausa translations.',
       },
       {
         day: 'Day 2 (Saturday, Dec 19)',
@@ -166,7 +166,7 @@ export default function AttendeeDashboardPage() {
         time: '6:30 AM – 7:40 AM',
         session: 'Closing Session & Final Concluding Address',
         location: 'Main Convention Arena',
-        highlight: 'Concluding address and silent prayers led by Amir Sahib, followed by breakfast and safe departure.',
+        highlight: 'Concluding address and silent prayers led by Respected Amir Sahib, followed by breakfast and safe departure.',
       },
     ],
     practicalTips: [

@@ -47,8 +47,8 @@ const PRESET_TEMPLATES: BroadcastTemplate[] = [
   {
     id: 'amir-press-conference-speech',
     category: 'custom',
-    title: 'Historic Address by Amir Sahib: Observing Justice & Human Rights',
-    hook: '🎙️ *HISTORIC ADDRESS:* Keynote by Amir Alhaji Alatoye Folorunso Azeez',
+    title: 'Historic Address by Respected Amir Sahib: Observing Justice & Human Rights',
+    hook: '🎙️ *HISTORIC ADDRESS:* Keynote by Respected Amir Sahib Alhaji Alatoye Folorunso Azeez',
     takeaway: '“There can be no genuine peace without justice, and no respect for human rights where human dignity is treated as negotiable.” Full transcript delivered at National HQ Ojokoro.',
     urlPath: '/speeches/press-conference-72nd-jalsa-salana-2026',
   },
@@ -63,8 +63,8 @@ const PRESET_TEMPLATES: BroadcastTemplate[] = [
   {
     id: 'lecture-one',
     category: 'programme',
-    title: 'Inaugural Address & Lecture One (Amir Sahib)',
-    hook: '✨ *JALSA NIGERIA 2026 OPENING:* Inaugural Address by Amir Sahib',
+    title: 'Inaugural Address & Lecture One (Respected Amir Sahib)',
+    hook: '✨ *JALSA NIGERIA 2026 OPENING:* Inaugural Address by Respected Amir Sahib',
     takeaway: '“Observing Justice and Human Rights: The Foundation for True Global Peace.” Simultaneous translations in Yoruba and Hausa.',
     urlPath: '/programme-of-events-jalsa-salana-nigeria-2026#f11',
   },
@@ -95,7 +95,7 @@ const PRESET_TEMPLATES: BroadcastTemplate[] = [
   {
     id: 'concluding-address',
     category: 'programme',
-    title: 'Closing Session & Silent Prayers by Amir Sahib',
+    title: 'Closing Session & Silent Prayers by Respected Amir Sahib',
     hook: '🤲 *CONCLUDING SESSION:* Final Address & Silent Prayers',
     takeaway: 'The spiritual climax of the 72nd Jalsa Salana Nigeria 2026. Join in person or tune into the live broadcast stream.',
     urlPath: '/programme-of-events-jalsa-salana-nigeria-2026#s06',

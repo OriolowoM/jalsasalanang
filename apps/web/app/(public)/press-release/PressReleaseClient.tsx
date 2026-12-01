@@ -75,7 +75,7 @@ Ojokoro, Lagos State.`;
     `Theme: "Observing Justice and Human Rights: The Foundation for True Global Peace"\n` +
     `Dates: 18 - 20 December 2026\n` +
     `Venue: Jamia Ahmadiyya, Ilaro, Ogun State.\n\n` +
-    `Read full press release & Amir Sahib's Address here:\n${shareUrl}`
+    `Read full press release & Respected Amir Sahib's Address here:\n${shareUrl}`
   );
 
   return (
