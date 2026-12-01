@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -102,28 +102,43 @@ const RADIO_GALLERY: PhotoItem[] = [
   },
 ];
 
-const RADIO_FREQUENCIES = [
+interface RadioFrequencyItem {
+  channel: string;
+  freq: string;
+  lang: string;
+  trackId: JingleLanguageId;
+  customAudioUrl?: string;
+  trackTitle: string;
+  description: string;
+  badge: string;
+}
+
+const RADIO_FREQUENCIES: RadioFrequencyItem[] = [
   {
     channel: 'Studio 1',
     freq: '102.5 MHz',
     lang: 'English Feed',
-    trackId: 'en' as JingleLanguageId,
+    trackId: 'en',
+    trackTitle: 'SAW Broadcast Feed',
     description: 'Official direct convention audio and keynote addresses from the Jalsa Gah dais.',
     badge: 'Direct Arena Feed',
   },
   {
     channel: 'Studio 2',
     freq: '104.5 MHz',
-    lang: 'Yoruba Translation',
-    trackId: 'yo' as JingleLanguageId,
+    lang: 'Yoruba Translation · OPE',
+    trackId: 'yo',
+    customAudioUrl: '/audio/jalsa-radio-studio2-ope.mp3',
+    trackTitle: 'OPE Studio 2 Broadcast',
     description: 'Real-time simultaneous Yoruba translation booth serving South-West listeners.',
-    badge: 'Simultaneous Translation',
+    badge: 'OPE Audio Active',
   },
   {
     channel: 'Studio 3',
     freq: '106.0 MHz',
     lang: 'Hausa Translation',
-    trackId: 'ha' as JingleLanguageId,
+    trackId: 'ha',
+    trackTitle: 'Hausa Broadcast Feed',
     description: 'Dedicated Hausa live commentary and lecture translation booth.',
     badge: 'Northern Outreach',
   },
@@ -131,29 +146,164 @@ const RADIO_FREQUENCIES = [
     channel: 'Studio 4',
     freq: '107.5 MHz',
     lang: 'Etsako & Indigenous',
-    trackId: 'ar' as JingleLanguageId,
+    trackId: 'ar',
+    trackTitle: 'Indigenous Broadcast Feed',
     description: 'Etsako and indigenous dialect translations ensuring complete linguistic inclusion.',
     badge: 'Regional Languages',
   },
 ];
 
+function formatAudioTime(seconds: number): string {
+  if (!seconds || isNaN(seconds) || seconds < 0) return '0:00';
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+}
+
 export default function JalsaRadioClient() {
-  const [selectedFreq, setSelectedFreq] = useState(RADIO_FREQUENCIES[0]);
+  const [selectedFreq, setSelectedFreq] = useState<RadioFrequencyItem>(RADIO_FREQUENCIES[0]);
   const [activePhoto, setActivePhoto] = useState<PhotoItem | null>(null);
   const [galleryFilter, setGalleryFilter] = useState<'all' | 'amir-visit' | 'historic' | 'studio'>('all');
   const [copiedShare, setCopiedShare] = useState(false);
+
+  // Dedicated HTML5 audio state for custom Studio streams (e.g. Studio 2 OPE, Studio 1 SAW)
+  const studioAudioRef = useRef<HTMLAudioElement | null>(null);
+  const [isStudioPlaying, setIsStudioPlaying] = useState(false);
+  const [studioTime, setStudioTime] = useState(0);
+  const [studioDuration, setStudioDuration] = useState(0);
+  const [studioMuted, setStudioMuted] = useState(false);
 
   const filteredGallery =
     galleryFilter === 'all'
       ? RADIO_GALLERY
       : RADIO_GALLERY.filter((item) => item.category === galleryFilter);
 
-  // Audio player integration from global context
-  const { currentTrack, isPlaying, playTrack, togglePlay } = useAudioPlayer();
+  // Global audio player integration for standard jingle channels
+  const {
+    isPlaying: isGlobalPlaying,
+    currentTime: globalTime,
+    duration: globalDuration,
+    isMuted: globalMuted,
+    playTrack,
+    togglePlay: toggleGlobalPlay,
+    seek: seekGlobal,
+    toggleMute: toggleGlobalMute,
+  } = useAudioPlayer();
 
-  const handleTuneIn = (freqItem: typeof RADIO_FREQUENCIES[0]) => {
+  const isCustomStudioSelected = Boolean(selectedFreq.customAudioUrl);
+  const isActivePlaying = isCustomStudioSelected ? isStudioPlaying : isGlobalPlaying;
+  const displayTime = isCustomStudioSelected ? studioTime : globalTime;
+  const displayDuration = isCustomStudioSelected ? studioDuration : globalDuration;
+  const displayMuted = isCustomStudioSelected ? studioMuted : globalMuted;
+
+  useEffect(() => {
+    const audio = studioAudioRef.current;
+    if (!audio) return;
+
+    const onTimeUpdate = () => setStudioTime(audio.currentTime || 0);
+    const onLoadedMetadata = () => setStudioDuration(audio.duration || 0);
+    const onEnded = () => {
+      setIsStudioPlaying(false);
+      setStudioTime(0);
+    };
+    const onPlay = () => setIsStudioPlaying(true);
+    const onPause = () => setIsStudioPlaying(false);
+
+    audio.addEventListener('timeupdate', onTimeUpdate);
+    audio.addEventListener('loadedmetadata', onLoadedMetadata);
+    audio.addEventListener('ended', onEnded);
+    audio.addEventListener('play', onPlay);
+    audio.addEventListener('pause', onPause);
+
+    return () => {
+      audio.removeEventListener('timeupdate', onTimeUpdate);
+      audio.removeEventListener('loadedmetadata', onLoadedMetadata);
+      audio.removeEventListener('ended', onEnded);
+      audio.removeEventListener('play', onPlay);
+      audio.removeEventListener('pause', onPause);
+    };
+  }, []);
+
+  // Stop local studio audio if global audio starts playing elsewhere
+  useEffect(() => {
+    if (isGlobalPlaying && studioAudioRef.current && !studioAudioRef.current.paused) {
+      studioAudioRef.current.pause();
+    }
+  }, [isGlobalPlaying]);
+
+  const handleTuneIn = (freqItem: RadioFrequencyItem) => {
+    const isSameChannel = selectedFreq.channel === freqItem.channel;
     setSelectedFreq(freqItem);
-    playTrack(freqItem.trackId, true);
+
+    if (freqItem.customAudioUrl) {
+      // Pause global promo jingle player if currently active
+      if (isGlobalPlaying) {
+        toggleGlobalPlay();
+      }
+      const audio = studioAudioRef.current;
+      if (!audio) return;
+
+      const resolvedTarget = new URL(freqItem.customAudioUrl, window.location.origin).href;
+      if (!audio.src || audio.src !== resolvedTarget) {
+        audio.src = freqItem.customAudioUrl;
+        audio.currentTime = 0;
+        setStudioTime(0);
+        audio
+          .play()
+          .then(() => setIsStudioPlaying(true))
+          .catch((err) => {
+            console.warn('Studio audio playback prevented:', err);
+            setIsStudioPlaying(false);
+          });
+      } else if (isSameChannel && !audio.paused) {
+        audio.pause();
+      } else {
+        audio
+          .play()
+          .then(() => setIsStudioPlaying(true))
+          .catch((err) => {
+            console.warn('Studio audio playback prevented:', err);
+            setIsStudioPlaying(false);
+          });
+      }
+    } else {
+      // Pause custom studio stream if active
+      if (studioAudioRef.current && !studioAudioRef.current.paused) {
+        studioAudioRef.current.pause();
+      }
+      if (isSameChannel && isGlobalPlaying) {
+        toggleGlobalPlay();
+      } else {
+        playTrack(freqItem.trackId, true);
+      }
+    }
+  };
+
+  const handleToggleCurrent = () => {
+    handleTuneIn(selectedFreq);
+  };
+
+  const handleSeek = (seconds: number) => {
+    if (isCustomStudioSelected) {
+      const audio = studioAudioRef.current;
+      if (!audio) return;
+      const clamped = Math.max(0, Math.min(seconds, audio.duration || 0));
+      audio.currentTime = clamped;
+      setStudioTime(clamped);
+    } else {
+      seekGlobal(seconds);
+    }
+  };
+
+  const handleToggleMute = () => {
+    if (isCustomStudioSelected) {
+      const audio = studioAudioRef.current;
+      if (!audio) return;
+      audio.muted = !audio.muted;
+      setStudioMuted(audio.muted);
+    } else {
+      toggleGlobalMute();
+    }
   };
 
   const handleShareStory = () => {
@@ -285,18 +435,18 @@ export default function JalsaRadioClient() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   type="button"
-                  onClick={() => handleTuneIn(selectedFreq)}
+                  onClick={handleToggleCurrent}
                   className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#c5a049] to-[#d8b55e] text-[#002222] font-display font-black text-xs sm:text-sm shadow-glow-gold hover:brightness-105 transition-all active:scale-95"
                 >
-                  {isPlaying ? (
+                  {isActivePlaying ? (
                     <>
                       <Pause className="w-4 h-4 fill-current" />
-                      <span>Pause Audio Broadcast</span>
+                      <span>Pause {selectedFreq.channel}</span>
                     </>
                   ) : (
                     <>
                       <Play className="w-4 h-4 fill-current translate-x-0.5" />
-                      <span>Tune In to {selectedFreq.channel}</span>
+                      <span>Play {selectedFreq.channel} ({selectedFreq.trackTitle})</span>
                     </>
                   )}
                 </button>
@@ -324,6 +474,7 @@ export default function JalsaRadioClient() {
             {/* Right: Tactile Vintage Studio Tuner Console (5 cols) */}
             <div className="lg:col-span-5">
               <div className="relative rounded-3xl bg-gradient-to-b from-[#003030] via-[#002222] to-[#001818] border-2 border-[#c5a049]/60 p-5 sm:p-7 shadow-2xl overflow-hidden">
+                <audio ref={studioAudioRef} preload="metadata" className="hidden" />
                 {/* Vintage metallic screws decoration */}
                 <div className="absolute top-3 left-3 w-2.5 h-2.5 rounded-full bg-white/30 border border-white/40 shadow-xs" />
                 <div className="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-white/30 border border-white/40 shadow-xs" />
@@ -371,7 +522,7 @@ export default function JalsaRadioClient() {
                       <motion.div
                         key={i}
                         animate={
-                          isPlaying
+                          isActivePlaying
                             ? {
                                 height: [
                                   `${Math.max(15, Math.round(height * 0.4))}%`,
@@ -399,7 +550,52 @@ export default function JalsaRadioClient() {
                   </div>
 
                   <div className="text-center font-mono text-[11px] text-[#b0e892]">
-                    {selectedFreq.lang} · {selectedFreq.badge}
+                    {selectedFreq.trackTitle} · {selectedFreq.badge}
+                  </div>
+
+                  {/* Inline Playback Scrubber & Controls */}
+                  <div className="pt-2 border-t border-white/10 flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={handleToggleCurrent}
+                      className="w-8 h-8 rounded-full bg-[#c5a049] text-[#002222] flex items-center justify-center shrink-0 hover:brightness-110 transition active:scale-95"
+                      aria-label={isActivePlaying ? 'Pause broadcast' : 'Play broadcast'}
+                    >
+                      {isActivePlaying ? (
+                        <Pause className="w-3.5 h-3.5 fill-current" />
+                      ) : (
+                        <Play className="w-3.5 h-3.5 fill-current translate-x-0.5" />
+                      )}
+                    </button>
+
+                    <div className="flex-1 space-y-1">
+                      <input
+                        type="range"
+                        min={0}
+                        max={displayDuration || 100}
+                        value={Math.min(displayTime, displayDuration || 100)}
+                        onChange={(e) => handleSeek(Number(e.target.value))}
+                        aria-label="Audio playback progress"
+                        className="w-full h-1.5 bg-white/15 rounded-lg appearance-none cursor-pointer accent-[#c5a049]"
+                      />
+                      <div className="flex items-center justify-between text-[10px] font-mono text-white/60">
+                        <span>{formatAudioTime(displayTime)}</span>
+                        <span>{displayDuration > 0 ? formatAudioTime(displayDuration) : '--:--'}</span>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleToggleMute}
+                      className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white/75 hover:text-white transition"
+                      aria-label={displayMuted ? 'Unmute audio' : 'Mute audio'}
+                    >
+                      {displayMuted ? (
+                        <VolumeX className="w-3.5 h-3.5 text-rose-400" />
+                      ) : (
+                        <Volume2 className="w-3.5 h-3.5 text-[#b0e892]" />
+                      )}
+                    </button>
                   </div>
                 </div>
 
@@ -410,26 +606,37 @@ export default function JalsaRadioClient() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
-                    {RADIO_FREQUENCIES.map((item) => (
-                      <button
-                        key={item.channel}
-                        type="button"
-                        onClick={() => handleTuneIn(item)}
-                        className={`p-2.5 rounded-xl border text-left transition-all ${
-                          selectedFreq.channel === item.channel
-                            ? 'bg-[#003838] border-[#c5a049] text-white ring-2 ring-[#c5a049]/40 shadow-soft'
-                            : 'bg-[#002626] border-white/10 text-white/70 hover:bg-[#003030]'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between text-xs font-bold">
-                          <span className="text-[#b0e892]">{item.channel}</span>
-                          <span className="font-mono text-[11px] text-[#c5a049]">{item.freq}</span>
-                        </div>
-                        <div className="text-[10px] text-white/80 font-medium mt-0.5 truncate">
-                          {item.lang}
-                        </div>
-                      </button>
-                    ))}
+                    {RADIO_FREQUENCIES.map((item) => {
+                      const isItemSelected = selectedFreq.channel === item.channel;
+                      const isItemPlaying = isItemSelected && isActivePlaying;
+                      return (
+                        <button
+                          key={item.channel}
+                          type="button"
+                          onClick={() => handleTuneIn(item)}
+                          className={`p-2.5 rounded-xl border text-left transition-all ${
+                            isItemSelected
+                              ? 'bg-[#003838] border-[#c5a049] text-white ring-2 ring-[#c5a049]/40 shadow-soft'
+                              : 'bg-[#002626] border-white/10 text-white/70 hover:bg-[#003030]'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between text-xs font-bold">
+                            <span className="text-[#b0e892] flex items-center gap-1.5">
+                              {isItemPlaying ? (
+                                <Pause className="w-3 h-3 text-[#c5a049] fill-current" />
+                              ) : (
+                                <Play className="w-3 h-3 text-[#c5a049] fill-current" />
+                              )}
+                              <span>{item.channel}</span>
+                            </span>
+                            <span className="font-mono text-[11px] text-[#c5a049]">{item.freq}</span>
+                          </div>
+                          <div className="text-[10px] text-white/80 font-medium mt-0.5 truncate">
+                            {item.lang}
+                          </div>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
