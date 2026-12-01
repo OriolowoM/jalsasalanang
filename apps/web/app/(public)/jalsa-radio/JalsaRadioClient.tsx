@@ -117,11 +117,12 @@ const RADIO_FREQUENCIES: RadioFrequencyItem[] = [
   {
     channel: 'Studio 1',
     freq: '102.5 MHz',
-    lang: 'English Feed',
+    lang: 'English Feed · SAW',
     trackId: 'en',
-    trackTitle: 'SAW Broadcast Feed',
+    customAudioUrl: '/audio/jalsa-radio-studio1-saw.mp3',
+    trackTitle: 'SAW Studio 1 Broadcast',
     description: 'Official direct convention audio and keynote addresses from the Jalsa Gah dais.',
-    badge: 'Direct Arena Feed',
+    badge: 'SAW Audio Active',
   },
   {
     channel: 'Studio 2',
@@ -248,6 +249,7 @@ export default function JalsaRadioClient() {
         audio.src = freqItem.customAudioUrl;
         audio.currentTime = 0;
         setStudioTime(0);
+        setStudioDuration(0);
         audio
           .play()
           .then(() => setIsStudioPlaying(true))
