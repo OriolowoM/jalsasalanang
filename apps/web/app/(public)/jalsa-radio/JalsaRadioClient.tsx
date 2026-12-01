@@ -874,7 +874,7 @@ export default function JalsaRadioClient() {
               </h3>
 
               <p className="text-xs sm:text-sm text-white/80 leading-relaxed font-sans">
-                By the 2016 All-Yoruba Ahmadiyya Agricultural Gathering (AYAAG) in Ijebu, Ogun State,
+                By the 2016 Ahmadi Youth All African Games (AYAAG) in Ijebu, Ogun State,
                 the initiative had grown significantly, broadcasting live to the surrounding community.
                 During that gathering, a formal letter was submitted to His Holiness,{' '}
                 <strong>Hazrat Mirza Masroor Ahmad (may Allah be his Helper)</strong>, seeking his
