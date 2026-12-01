@@ -141,7 +141,7 @@ Ojokoro, Lagos State.`;
                   Ahmadiyya Muslim Jama'at of Nigeria
                 </h2>
                 <p className="text-sm text-emerald-200/80">
-                  National Headquarters, Ojokoro, Lagos State • Islamic Republic of Nigeria
+                  National Headquarters, Ojokoro, Lagos State • Nigeria
                 </p>
               </div>
 
