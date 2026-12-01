@@ -358,7 +358,7 @@ Ojokoro, Lagos State.`;
                   Broadcasts available live via MTA International, MTA Africa, and 4-language simultaneous radio translation (English, Yoruba, Hausa, Etsako) on Jalsa Radio.
                 </p>
                 <Link
-                  href="/radio"
+                  href="/jalsa-radio"
                   className="inline-flex items-center space-x-1.5 text-xs font-bold text-[#003333] hover:underline"
                 >
                   <span>Tune into Jalsa Radio Hub</span>

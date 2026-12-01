@@ -29,6 +29,8 @@ import {
   Zap,
   ArrowRight,
   Compass,
+  Camera,
+  BookOpen,
 } from 'lucide-react';
 import { useAudioPlayer } from '@/context/AudioPlayerContext';
 import { JALSA_JINGLES_2026, type JingleLanguageId } from '@/lib/jingles-2026';
@@ -52,18 +54,18 @@ const RADIO_GALLERY: PhotoItem[] = [
   },
   {
     src: '/images/jalsa-radio/amir-sahib-jalsa-radio-desk.jpg',
-    title: 'Amir Sahib at the Jalsa Radio Studio',
+    title: 'Amir Sahib at the Jalsa Radio Studio (2025)',
     caption:
-      'The Respected Amir Sahib, Alhaji Barrister Folorunso Alatoye Azeez, visiting the Jalsa Radio studio during Jalsa Salana Nigeria, seated before the live microphones and audio console.',
-    era: 'Amir Sahib Visit',
+      'The Respected Amir Sahib, Alhaji Alatoye Folorunso Azeez, visiting Jalsa Radio during Jalsa Salana Nigeria 2025, seated before the live microphones and audio console.',
+    era: 'Jalsa Salana 2025',
     category: 'amir-visit',
   },
   {
     src: '/images/jalsa-radio/amir-sahib-live-broadcast.jpg',
     title: 'Live On-Air Address to Thousands',
     caption:
-      'Through the airwaves, the spirit of Jalsa reached beyond the venue. Amir Sahib delivering an on-air message broadcast live across Jamia Ilaro and surrounding towns.',
-    era: 'Live Broadcast',
+      'Through the airwaves, the spirit of Jalsa reached beyond the venue—uniting listeners wherever they were. Amir Sahib delivering an on-air message during Jalsa Salana Nigeria 2025.',
+    era: 'Jalsa Salana 2025',
     category: 'amir-visit',
   },
   {
@@ -138,7 +140,13 @@ const RADIO_FREQUENCIES = [
 export default function JalsaRadioClient() {
   const [selectedFreq, setSelectedFreq] = useState(RADIO_FREQUENCIES[0]);
   const [activePhoto, setActivePhoto] = useState<PhotoItem | null>(null);
+  const [galleryFilter, setGalleryFilter] = useState<'all' | 'amir-visit' | 'historic' | 'studio'>('all');
   const [copiedShare, setCopiedShare] = useState(false);
+
+  const filteredGallery =
+    galleryFilter === 'all'
+      ? RADIO_GALLERY
+      : RADIO_GALLERY.filter((item) => item.category === galleryFilter);
 
   // Audio player integration from global context
   const { currentTrack, isPlaying, playTrack, togglePlay } = useAudioPlayer();
@@ -446,13 +454,13 @@ export default function JalsaRadioClient() {
               <span>Royal Inspection &amp; Leadership Blessing</span>
             </div>
             <h2 className="font-display font-black text-2xl sm:text-4xl text-white tracking-tight">
-              The Respected Amir Sahib Visits Jalsa Radio
+              The Respected Amir Sahib Visits Jalsa Radio (2025)
             </h2>
             <p className="text-sm sm:text-base text-white/80 leading-relaxed">
-              During Jalsa Salana Nigeria, Respected Amir Sahib,{' '}
-              <strong>Alhaji Barrister Folorunso Alatoye Azeez</strong>, visited the Jalsa Radio
-              studio headquarters, acknowledging the extraordinary dedication of the engineering team
-              ensuring uninterrupted access to sermons, lectures, and vital convention announcements.
+              The Respected Amir Sahib,{' '}
+              <strong>Alhaji Alatoye Folorunso Azeez</strong>, visited Jalsa Radio during{' '}
+              <strong>Jalsa Salana Nigeria 2025</strong>, acknowledging the dedication of the team
+              ensuring uninterrupted access to sermons, lectures, and announcements.
             </p>
           </div>
 
@@ -843,6 +851,187 @@ export default function JalsaRadioClient() {
                 — Engr. Adeagbo Mansur, Nazim Jalsa Radio
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── COMPLETE FIRST-PERSON CHRONICLE BY NAZIM JALSA RADIO ── */}
+      <section className="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#024542]">
+        <div className="rounded-3xl bg-[#002222] border border-[#c5a049]/40 p-6 sm:p-10 lg:p-12 shadow-2xl space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#024542]">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#003333] border border-[#c5a049]/40 text-xs font-bold text-[#c5a049]">
+                <BookOpen className="w-3.5 h-3.5 text-[#b0e892]" />
+                <span>Founder&apos;s First-Hand Account</span>
+              </div>
+              <h2 className="font-display font-black text-2xl sm:text-3xl text-white tracking-tight">
+                From MKAN Radio to Jalsa Radio: A Journey of Innovation and Service
+              </h2>
+            </div>
+            <div className="text-left sm:text-right text-xs text-white/70">
+              <div className="font-bold text-[#b0e892] text-sm">Engr. Adeagbo Mansur</div>
+              <div>Nazim, Jalsa Radio</div>
+            </div>
+          </div>
+
+          <div className="space-y-4 text-sm sm:text-base text-white/85 leading-relaxed font-sans">
+            <p>
+              The vision behind MKAN Radio was born out of a need for better comprehension during
+              Majlis Khuddam-ul-Ahmadiyya Nigeria (MKAN) National programs. Given Nigeria&apos;s rich
+              linguistic diversity—and the fact that roughly 90% of our lectures are delivered in
+              English—effective communication remained a challenge for many members.
+            </p>
+            <p>
+              In 2007, I was contacted to design a solution that would allow attendees to follow the
+              proceedings in their own native languages. To achieve this, I conceived and designed an
+              FM radio transmitter system.
+            </p>
+            <p>
+              The concept was straightforward yet impactful: translators stationed in a booth would
+              listen to the live English lectures and provide simultaneous translations, allowing
+              members within range to tune into a dedicated frequency on their mobile radios and
+              listen in their local dialects.
+            </p>
+            <p>
+              The first prototype was successfully deployed during the 2007 MKAN National Ijtema. With
+              a coverage radius of 500 meters, members within the vicinity could seamlessly follow
+              the proceedings. By the 2016 (AYAAG) in Ijebu, Ogun State, the initiative had grown
+              significantly, allowing the entire event to be broadcast live to the surrounding
+              community.
+            </p>
+            <p>
+              During that same 2016 gathering, a letter was written to His Holiness, Hazrat Mirza
+              Masroor Ahmad (may Allah be his Helper), seeking his prayers and blessings for the
+              radio project to become a source of benefit for the Jama&apos;at. Shortly after, by the
+              grace of Allah, the locally fabricated transmitter underwent a major
+              transformation—upgraded to standard specifications with a sleek, durable casing.
+              Alhamdulillah, the innovation was quickly adopted by all auxiliary bodies—Majlis
+              Ansarullah, Lajna Ima&apos;illah, and the Jalsa Salana—for their respective national
+              events.
+            </p>
+            <p>
+              From humble beginnings—where our &ldquo;studio&rdquo; was partitioned with local mats
+              and decorated with a black-and-white logo printed on A4 paper—we began establishing
+              standard broadcasting facilities. A major turning point came through the support of the
+              Jalsa Salana Committee (now known as the Jalsa Administrative Set-Up, or JASU), which
+              facilitated the procurement of a long-range transmitter covering up to 25 kilometers.
+              This upgrade dramatically expanded our reach, enabling listeners across the entire area
+              to tune in either to the direct English feed or to live translations in three
+              indigenous languages: Yoruba, Hausa, and Etsako.
+            </p>
+            <p>
+              With this adoption by JASU, MKAN Radio officially evolved into Jalsa Radio. The upgraded
+              setup now features four dedicated translation booths alongside a main control studio
+              receiving direct audio feeds from the Jalsa Gah. Beyond translation, Jalsa Radio has
+              become the wireless engine supporting the Public Address (PA) department—replacing
+              cumbersome wired setups with wireless transmission to over 25 locations across the
+              Jalsa site. As a result, duty holders and attendees at the market, car parks, kitchen,
+              clinic, security posts, and other areas outside the main marquee can stay connected to
+              the live proceedings.
+            </p>
+            <p>
+              Today, Jalsa Radio is blessed with a dedicated team of over 100 volunteers across the
+              country who serve during Jalsa Salana and other major Jama&apos;at functions. This
+              remarkable journey was made possible through the foundational efforts of pioneers such
+              as Brother Abdul Rafiu Abdul Qadir, Engr. Adeagbo Mansur, Engr. Ajimoti Mubarak, Bro
+              Yakub Abdul Sallam, Bro Jamal, Bro Idris Ogunsola and many others who joined us later.
+            </p>
+            <p className="font-semibold text-[#e6c97a] italic pt-2">
+              May Allah, the Exalted, continue to bless and advance Jalsa Radio, and use it as a
+              lasting instrument for the upliftment of Jama&apos;at-e-Ahmadiyya.
+            </p>
+          </div>
+
+          <div className="pt-5 border-t border-[#024542] flex items-center justify-between flex-wrap gap-3 text-xs">
+            <div>
+              <div className="font-display font-bold text-white text-sm">Engr. Adeagbo Mansur</div>
+              <div className="text-[#c5a049]">Nazim, Jalsa Radio</div>
+            </div>
+            <span className="px-3 py-1 rounded-full bg-[#003333] text-[#b0e892] border border-[#024542] font-mono">
+              2007 – 2026 Broadcast Chronicle
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* ── COMPLETE 7-PHOTO ARCHIVE & STUDIO GALLERY ── */}
+      <section className="py-16 sm:py-24 bg-[#001414] border-t border-[#024542]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#002828] border border-[#c5a049]/40 text-xs font-bold text-[#c5a049]">
+                <Camera className="w-3.5 h-3.5 text-[#b0e892]" />
+                <span>Visual Broadcast Archive (7 Historic Photos)</span>
+              </div>
+              <h2 className="font-display font-black text-3xl sm:text-4xl text-white tracking-tight">
+                Inside the Jalsa Radio Studios &amp; Legacy
+              </h2>
+              <p className="text-sm text-white/75">
+                Explore every captured milestone—from the 2007 bamboo-mat pioneer booth to Respected
+                Amir Sahib&apos;s 2025 live broadcast visit and the multi-frequency command desks.
+              </p>
+            </div>
+
+            {/* Filter Pills */}
+            <div className="flex flex-wrap items-center gap-2">
+              {(
+                [
+                  { id: 'all', label: 'All Photos (7)' },
+                  { id: 'amir-visit', label: 'Amir Sahib Visit (5)' },
+                  { id: 'historic', label: '2007 Origins' },
+                  { id: 'studio', label: 'Studio Setup' },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setGalleryFilter(tab.id)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${
+                    galleryFilter === tab.id
+                      ? 'bg-[#c5a049] text-[#002222] border-[#c5a049] shadow-sm'
+                      : 'bg-[#002424] text-white/75 border-[#024542] hover:border-[#c5a049]/50 hover:text-white'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredGallery.map((photo) => (
+              <button
+                key={photo.src}
+                type="button"
+                onClick={() => setActivePhoto(photo)}
+                className="group text-left rounded-2xl bg-[#002222] border border-[#024542] hover:border-[#c5a049]/70 overflow-hidden transition-all shadow-soft flex flex-col"
+              >
+                <div className="relative w-full h-60 overflow-hidden bg-black/50">
+                  <Image
+                    src={photo.src}
+                    alt={photo.title}
+                    fill
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm border border-white/15 text-[10px] font-bold uppercase tracking-wider text-[#b0e892]">
+                    {photo.era}
+                  </span>
+                  <span className="absolute bottom-3 right-3 p-2 rounded-xl bg-black/60 text-[#c5a049] border border-white/15 opacity-90 group-hover:opacity-100 transition-opacity">
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+                <div className="p-5 space-y-1.5 flex-grow">
+                  <h3 className="font-display font-bold text-base text-white group-hover:text-[#c5a049] transition-colors">
+                    {photo.title}
+                  </h3>
+                  <p className="text-xs text-white/75 leading-relaxed line-clamp-3">
+                    {photo.caption}
+                  </p>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
       </section>
