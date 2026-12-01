@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useMemo } from "react";
 import {
   Clock,
-  Sparkles,
+  HelpCircle,
   Volume2,
   Calendar,
   CheckCircle2,
@@ -253,10 +253,10 @@ export default function LiveProgrammeStrip({
                     : "What is starting next at Jalsa Salana Nigeria 2026?"
                 )
               }
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#024542] hover:bg-[#035d59] border border-[#b0e892]/40 text-white px-3 py-1 text-[11px] font-semibold transition"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#024542] hover:bg-[#035d59] border border-[#c5a049]/40 text-white px-3 py-1 text-[11px] font-semibold transition"
             >
-              <Sparkles className="w-3 h-3 text-[#b0e892]" />
-              <span>Ask Concierge AI</span>
+              <HelpCircle className="w-3 h-3 text-[#dfc792]" />
+              <span>Ask Programme Desk</span>
             </button>
 
             {/* Test Simulation Mode Toggle */}

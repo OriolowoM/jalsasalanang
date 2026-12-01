@@ -64,16 +64,15 @@ export default function EditorialCategoryTabs({ articles }: EditorialCategoryTab
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 pb-6 sm:pb-8 border-b border-surface-border/60 gap-4 sm:gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-6 border-b border-stone-200 gap-4 sm:gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 text-teal text-xs font-display font-bold uppercase tracking-widest mb-3 border border-teal-200">
-              <BookOpen className="w-3.5 h-3.5 text-teal" />
-              <span>Digital Magazine Archives &amp; Dispatches</span>
+            <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#027c68] mb-2">
+              Digital Magazine Archives &amp; Dispatches
             </div>
-            <h2 className="font-display font-extrabold text-2xl sm:text-display-md text-forest leading-tight">
+            <h2 className="font-serif font-bold text-3xl sm:text-4xl text-[#0c2320] leading-tight">
               Explore Publication Columns
             </h2>
-            <p className="text-sm sm:text-base text-ink-muted mt-2 max-w-2xl font-sans">
+            <p className="text-sm sm:text-base text-stone-600 mt-2 max-w-2xl font-sans">
               Spiritual treatises, addresses by Respected Amir Sahib, historical lecture transcripts, and heartfelt reflections from 70+ editions of Jalsa Salana Nigeria.
             </p>
           </div>
@@ -125,32 +124,30 @@ export default function EditorialCategoryTabs({ articles }: EditorialCategoryTab
               return (
                 <article
                   key={article.id}
-                  className={`bg-white border border-surface-border/60 rounded-3xl overflow-hidden shadow-soft hover:shadow-soft-lg transition-all duration-300 flex flex-col justify-between group hover:border-teal/30 hover:-translate-y-1 ${
-                    idx % 3 === 1 ? 'lg:translate-y-2' : ''
-                  }`}
+                  className="bg-white border border-stone-200 rounded-xl overflow-hidden shadow-sm hover:border-[#027c68]/50 transition-colors flex flex-col justify-between group"
                 >
                   <div>
                     {/* Thumbnail Image */}
-                    <div className="relative w-full h-52 bg-surface-muted overflow-hidden">
+                    <div className="relative w-full h-52 bg-stone-100 overflow-hidden">
                       <Image
                         src={getArticleFeaturedImage(article, idx)}
                         alt={article.title}
                         fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       />
                       <div className="absolute top-3 left-3">
-                        <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 text-forest shadow-sm backdrop-blur-sm">
+                        <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#003333]/90 text-white">
                           {primaryCategory}
                         </span>
                       </div>
                     </div>
 
                     {/* Article Content */}
-                    <div className="p-6 sm:p-7">
-                      <div className="flex items-center gap-3 text-xs text-ink-muted mb-3 font-sans">
+                    <div className="p-5 sm:p-6">
+                      <div className="flex items-center gap-3 text-xs text-stone-500 mb-2.5 font-sans">
                         <span className="flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5 text-teal" />
+                          <Clock className="w-3.5 h-3.5 text-[#027c68]" />
                           {readTime} min read
                         </span>
                         {article.publishedAt && (
@@ -161,7 +158,7 @@ export default function EditorialCategoryTabs({ articles }: EditorialCategoryTab
                         )}
                       </div>
 
-                      <h3 className="font-display font-bold text-lg sm:text-xl text-forest group-hover:text-teal leading-snug line-clamp-2 transition-colors">
+                      <h3 className="font-serif font-bold text-lg sm:text-xl text-stone-900 group-hover:text-[#027c68] leading-snug line-clamp-2 transition-colors">
                         <Link href={`/blog/${article.slug}`}>
                           {article.title}
                         </Link>

@@ -114,6 +114,7 @@ module.exports = {
       fontFamily: {
         display: ['"DM Sans"', 'system-ui', 'sans-serif'],
         sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+        serif: ['"Newsreader"', 'Georgia', 'Cambria', 'serif'],
         arabic: ['Amiri', 'Traditional Arabic', 'serif'],
       },
       fontSize: {

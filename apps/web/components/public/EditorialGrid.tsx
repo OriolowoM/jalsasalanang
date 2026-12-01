@@ -28,48 +28,45 @@ export default function EditorialGrid({ editorsPicks = [], latestArticles = [] }
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {editorsPicks.slice(0, 4).map((article: any, idx: number) => (
                 <article
                   key={article.id}
-                  className={`bg-white rounded-3xl overflow-hidden border border-surface-border/60 shadow-soft flex flex-col justify-between group hover:shadow-soft-lg hover:border-teal/30 hover:-translate-y-1 transition-all duration-300 ${
-                    idx % 2 === 1 ? 'sm:translate-y-2' : ''
-                  }`}
+                  className="bg-white rounded-xl overflow-hidden border border-stone-200 shadow-sm flex flex-col justify-between group hover:border-[#027c68]/50 transition-colors"
                 >
                   <div>
-                    <Link href={`/blog/${article.slug}`} className="block relative aspect-[16/10] bg-surface-muted overflow-hidden">
+                    <Link href={`/blog/${article.slug}`} className="block relative aspect-[16/10] bg-stone-100 overflow-hidden">
                       <Image
                         src={getArticleFeaturedImage(article, idx)}
                         alt={article.title}
                         fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                        className="object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-forest-950/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-teal text-white text-[10px] font-bold uppercase tracking-wider shadow">
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#003333]/90 text-white text-[10px] font-semibold uppercase tracking-wider">
                         {article.categories?.[0]?.name || 'Editorial'}
                       </span>
                     </Link>
 
-                    <div className="p-6">
+                    <div className="p-5">
                       <Link href={`/blog/${article.slug}`}>
-                        <h3 className="font-display font-bold text-lg text-forest group-hover:text-teal transition-colors leading-snug mb-2.5">
+                        <h3 className="font-serif font-bold text-lg text-stone-900 group-hover:text-[#027c68] transition-colors leading-snug mb-2">
                           {article.title}
                         </h3>
                       </Link>
 
                       {article.subtitle && (
-                        <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed mb-4 font-sans">
+                        <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed mb-3 font-sans">
                           {article.subtitle}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <div className="px-6 pb-6 pt-3 border-t border-surface-border/40 flex items-center justify-between text-xs text-ink-muted">
-                    <span className="font-semibold text-ink-body truncate max-w-[150px]">
+                  <div className="px-5 pb-5 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                    <span className="font-medium text-stone-700 truncate max-w-[150px]">
                       {article.author?.name}
                     </span>
-                    <span className="flex items-center gap-1.5 flex-shrink-0 text-teal font-medium">
+                    <span className="flex items-center gap-1.5 flex-shrink-0 text-[#027c68] font-medium">
                       <Clock className="w-3.5 h-3.5" />
                       {article.readingTime || 5} min read
                     </span>
@@ -80,7 +77,7 @@ export default function EditorialGrid({ editorsPicks = [], latestArticles = [] }
           </div>
 
           {/* Right Column: Latest Updates & Stream (4 cols) */}
-          <div className="lg:col-span-4 bg-white p-7 sm:p-8 rounded-4xl border border-surface-border/60 shadow-soft flex flex-col justify-between">
+          <div className="lg:col-span-4 bg-white p-6 sm:p-7 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-4 mb-6 border-b border-teal/15">
                 <div className="flex items-center gap-2">

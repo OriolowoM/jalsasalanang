@@ -47,24 +47,24 @@ export default function MediaHighlightsSection({ galleries = [] }: Props) {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {photos.slice(0, 6).map((photo: any, index: number) => (
             <div
               key={photo.id || index}
               onClick={() => setSelectedPhoto(photo)}
-              className="relative aspect-square rounded-3xl overflow-hidden bg-surface-card cursor-pointer group shadow-soft hover:shadow-soft-lg ring-1 ring-black/5 hover:scale-[1.03] transition-all duration-300"
+              className="relative aspect-square rounded-lg overflow-hidden bg-stone-200 cursor-pointer group border border-stone-200 transition-colors hover:border-[#027c68]"
             >
               <Image
                 src={photo.url}
                 alt={photo.title || 'Jalsa photo'}
                 fill
-                className="object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
+                className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
               />
-              <div className="absolute inset-0 bg-forest-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white backdrop-blur-[2px]">
-                <Maximize2 className="w-5 h-5 text-lime drop-shadow" />
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                <Maximize2 className="w-5 h-5" />
               </div>
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-forest-950/90 via-forest-950/40 to-transparent p-3 text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                <div className="text-[11px] font-display font-bold line-clamp-1">{photo.title}</div>
+              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-2.5 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="text-[11px] font-semibold line-clamp-1">{photo.title}</div>
               </div>
             </div>
           ))}

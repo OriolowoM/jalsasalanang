@@ -13,7 +13,6 @@ import {
   FileText,
   ChevronDown,
   ChevronUp,
-  Sparkles,
   Radio,
   Archive,
   ExternalLink,
@@ -161,9 +160,8 @@ export default function SoundOfJalsaCard() {
 
             {/* Quick Badge */}
             <div className="flex items-center gap-2 self-start sm:self-auto">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 text-xs text-[#dcebe4] font-medium">
-                <Sparkles className="w-3.5 h-3.5 text-[#b0e892]" />
-                <span>72nd Milestone</span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs text-[#dfc792] font-medium">
+                <span>72nd Convention Edition</span>
               </span>
             </div>
           </div>
@@ -178,9 +176,9 @@ export default function SoundOfJalsaCard() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => playTrack(track.id, isPlaying)}
-                  className={`group relative flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300 min-h-[44px] ${
+                  className={`group relative flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 min-h-[44px] ${
                     isActive
-                      ? "bg-[#027c68] text-white shadow-glow-teal border border-[#b0e892]/60 ring-2 ring-[#b0e892]/30"
+                      ? "bg-[#027c68] text-white border border-[#c5a049]/70"
                       : "bg-[#012828] text-[#c0dad0] hover:text-white hover:bg-[#023b3b] border border-white/10"
                   }`}
                 >
@@ -196,10 +194,6 @@ export default function SoundOfJalsaCard() {
                   <span className="text-[10px] opacity-75 font-normal hidden xs:inline">
                     ({track.nativeLabel})
                   </span>
-
-                  {isActive && (
-                    <span className="w-2 h-2 rounded-full bg-[#b0e892] animate-ping ml-1" />
-                  )}
                 </button>
               );
             })}
@@ -209,11 +203,11 @@ export default function SoundOfJalsaCard() {
               href="https://www.mta.tv/live"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-600/90 hover:bg-rose-600 text-white shadow-md border border-rose-400/40 transition-all duration-300 min-h-[44px] active:scale-95 group"
+              className="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-700 hover:bg-rose-600 text-white border border-rose-500/40 transition-colors min-h-[44px] group"
               title="Tune in to MTA International worldwide live broadcast & Huzur's Sermon"
             >
-              <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-              <span>🔴 MTA Live Broadcast</span>
+              <span className="w-2 h-2 rounded-full bg-white" />
+              <span>MTA Live Broadcast</span>
               <ExternalLink className="w-3.5 h-3.5 opacity-80 group-hover:translate-x-0.5 transition-transform" />
             </a>
           </div>

@@ -12,7 +12,6 @@ import {
   Check, 
   Download, 
   FileText, 
-  Sparkles, 
   ArrowRight, 
   ExternalLink,
   Award,
@@ -128,14 +127,11 @@ Ojokoro, Lagos State.`;
         <div className="bg-white rounded-2xl shadow-xl border border-[#003333]/10 overflow-hidden print:shadow-none print:border-none">
           
           {/* Official Letterhead Header */}
-          <div className="bg-[#003333] text-white p-6 sm:p-10 relative overflow-hidden">
-            <div className="absolute right-0 top-0 translate-x-10 -translate-y-10 w-64 h-64 bg-[#c5a049]/10 rounded-full blur-3xl pointer-events-none" />
-            
+          <div className="bg-[#003333] text-white p-6 sm:p-10 relative">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-white/15 pb-6">
               <div>
-                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#c5a049]/20 border border-[#c5a049]/40 text-[#c5a049] text-xs font-bold tracking-widest uppercase mb-3">
-                  <Sparkles className="w-3 h-3" />
-                  <span>Official Press Release • Immediate Release</span>
+                <div className="text-[11px] font-bold tracking-widest uppercase text-[#dfc792] mb-2">
+                  Official Press Release · Immediate Release
                 </div>
                 <h2 className="text-xl sm:text-2xl font-serif font-black tracking-tight text-white">
                   Ahmadiyya Muslim Jama'at of Nigeria

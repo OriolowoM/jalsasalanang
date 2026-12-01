@@ -7,7 +7,6 @@ import {
   Shield, 
   PhoneCall, 
   ArrowRight, 
-  Sparkles, 
   Calendar 
 } from 'lucide-react';
 
@@ -56,23 +55,18 @@ export default function EventAttendeeHub() {
   ];
 
   return (
-    <section className="py-20 sm:py-28 bg-surface-bg border-y border-surface-border/60 relative overflow-hidden">
-      {/* Background Soft Mesh Accent */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-teal-50/60 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-lime-50/60 rounded-full blur-3xl -ml-32 -mb-32 pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section className="py-16 sm:py-24 bg-[#faf9f5] border-b border-stone-200 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-8 border-b border-surface-border/60 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-6 border-b border-stone-200 gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-forest text-xs font-display font-bold uppercase tracking-widest mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-teal" />
-              <span>Attendee Services &amp; Logistics Hub</span>
+            <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#027c68] mb-2">
+              Attendee Services &amp; Logistics
             </div>
-            <h2 className="font-display font-extrabold text-display-md text-forest leading-tight">
+            <h2 className="font-serif font-bold text-3xl sm:text-4xl text-[#0c2320] leading-tight">
               Essential Convention Logistics
             </h2>
-            <p className="text-base text-ink-muted mt-2">
+            <p className="text-sm sm:text-base text-stone-600 mt-2">
               Official information, guidelines, and facilities for all delegates attending the Annual Convention of Ahmadiyya Muslim Jama&apos;at Nigeria.
             </p>
           </div>
@@ -80,14 +74,14 @@ export default function EventAttendeeHub() {
           <div className="flex items-center gap-3 flex-shrink-0">
             <Link
               href="/registration"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-teal hover:bg-teal-600 text-white font-bold text-xs shadow-glow-teal transition-all hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#003333] hover:bg-[#027c68] text-white font-semibold text-xs transition-colors"
             >
               <Calendar className="w-4 h-4" />
               <span>Register for 2026</span>
             </Link>
             <Link
               href="/info-emergency"
-              className="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl border border-red-200 hover:border-red-300 bg-red-50 text-red-700 font-bold text-xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-red-300 hover:bg-red-100 bg-red-50 text-red-800 font-semibold text-xs transition-colors"
             >
               <PhoneCall className="w-3.5 h-3.5" />
               <span>Emergencies Desk</span>
@@ -95,45 +89,43 @@ export default function EventAttendeeHub() {
           </div>
         </div>
 
-        {/* 4-Card Logistics Grid: Asymmetrical feel with generous whitespace */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {hubs.map((hub, idx) => {
+        {/* 4-Card Logistics Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {hubs.map((hub) => {
             const Icon = hub.icon;
             return (
               <div 
                 key={hub.title}
-                className={`bg-white rounded-3xl border border-surface-border/60 p-7 shadow-soft hover:shadow-soft-lg transition-all duration-300 flex flex-col justify-between group hover:border-teal/30 hover:-translate-y-1 ${
-                  idx % 2 === 1 ? 'lg:translate-y-2' : ''
-                }`}
+                className="bg-white rounded-xl border border-stone-200 p-6 shadow-sm hover:border-[#027c68]/50 transition-colors flex flex-col justify-between group"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal flex items-center justify-center group-hover:bg-teal group-hover:text-white transition-colors duration-300">
-                      <Icon className="w-6 h-6" />
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-10 h-10 rounded-lg bg-[#f4f1ea] text-[#003333] flex items-center justify-center border border-stone-200">
+                      <Icon className="w-5 h-5" />
                     </div>
-                    <span className={`text-[10px] font-display font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${hub.badgeColor}`}>
+                    <span className={`text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded border ${hub.badgeColor}`}>
                       {hub.badge}
                     </span>
                   </div>
 
-                  <h3 className="font-display font-bold text-lg text-ink-heading group-hover:text-teal transition-colors mb-1">
+                  <h3 className="font-serif font-bold text-lg text-stone-900 group-hover:text-[#027c68] transition-colors mb-1">
                     {hub.title}
                   </h3>
-                  <div className="text-xs font-semibold text-teal mb-3">
+                  <div className="text-xs font-semibold text-[#027c68] mb-2">
                     {hub.subtitle}
                   </div>
-                  <p className="text-xs text-ink-muted leading-relaxed font-sans">
+                  <p className="text-xs text-stone-600 leading-relaxed font-sans">
                     {hub.desc}
                   </p>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-surface-border/40">
+                <div className="pt-5 mt-5 border-t border-stone-200">
                   <Link
                     href={hub.link}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-forest group-hover:text-teal transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#003333] group-hover:text-[#027c68] transition-colors"
                   >
                     <span>{hub.actionText}</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </Link>
                 </div>
               </div>
@@ -142,16 +134,16 @@ export default function EventAttendeeHub() {
         </div>
 
         {/* Quick Delegate Action Banner */}
-        <div className="mt-14 p-8 sm:p-10 rounded-4xl bg-forest text-white shadow-soft-lg border border-teal/15 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-5">
-            <div className="w-14 h-14 rounded-2xl bg-teal/20 border border-teal/30 flex items-center justify-center flex-shrink-0 text-lime">
-              <Sparkles className="w-7 h-7" />
+        <div className="mt-12 p-6 sm:p-8 rounded-xl bg-[#003333] text-white border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center flex-shrink-0 text-[#dfc792]">
+              <Calendar className="w-6 h-6" />
             </div>
             <div>
-              <h4 className="font-display font-bold text-lg text-white">
+              <h4 className="font-serif font-bold text-lg text-white">
                 Preparing for the 72nd Jalsa Salana Nigeria 2026
               </h4>
-              <p className="text-sm text-white/70 mt-1 max-w-xl">
+              <p className="text-xs sm:text-sm text-white/75 mt-1 max-w-xl">
                 Review delegate arrival advisories, security guidelines, and register early for guaranteed lodging.
               </p>
             </div>
@@ -159,13 +151,13 @@ export default function EventAttendeeHub() {
           <div className="flex items-center gap-3 flex-shrink-0 w-full sm:w-auto">
             <Link
               href="/registration"
-              className="w-full sm:w-auto text-center px-6 py-3.5 rounded-2xl bg-teal hover:bg-teal-500 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-glow-teal"
+              className="w-full sm:w-auto text-center px-5 py-3 rounded-lg bg-[#c5a049] hover:bg-[#b38e47] text-[#002222] font-bold text-xs transition-colors"
             >
               Register for Jalsa 2026 &rarr;
             </Link>
             <Link
               href="/programme-of-events-jalsa-salana-nigeria-2026"
-              className="w-full sm:w-auto text-center px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs uppercase tracking-wider transition-colors border border-white/15"
+              className="w-full sm:w-auto text-center px-5 py-3 rounded-lg bg-white/10 hover:bg-white/15 text-white font-semibold text-xs transition-colors border border-white/20"
             >
               Session Timetable
             </Link>

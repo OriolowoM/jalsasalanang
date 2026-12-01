@@ -20,24 +20,20 @@ export default function QuranCitationCard({
   alislamUrl = 'https://www.alislam.org/quran/16:91',
 }: Props) {
   return (
-    <div className="my-8 sm:my-12 rounded-3xl sm:rounded-4xl bg-forest text-white p-6 sm:p-10 lg:p-12 shadow-soft-lg border border-teal/20 relative overflow-hidden">
-      {/* Background Soft Glow */}
-      <div className="absolute top-0 right-0 w-80 h-80 bg-teal/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-lime/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="relative z-10 space-y-5 sm:space-y-6">
-        {/* Top Badges */}
-        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 border-b border-white/10 pb-4 sm:pb-5">
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <span className="p-2 bg-teal/20 text-lime rounded-xl border border-teal/30">
+    <div className="my-8 sm:my-12 rounded-xl bg-[#f7f4ec] text-stone-900 p-6 sm:p-10 border border-[#c5a049]/50">
+      <div className="space-y-5">
+        {/* Top Header */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-300/70 pb-4">
+          <div className="flex items-center gap-3">
+            <span className="p-2 bg-[#003333] text-white rounded-lg">
               <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />
             </span>
             <div>
-              <span className="text-[10px] uppercase font-display font-extrabold tracking-widest text-lime/80 block">
-                The Holy Quran Citation
+              <span className="text-[10px] uppercase font-bold tracking-widest text-[#9a7830] block">
+                The Holy Qur&apos;an Citation
               </span>
-              <span className="font-display font-bold text-sm sm:text-base text-white">
-                {surahName} : Verse {verseNumber}
+              <span className="font-serif font-bold text-base sm:text-lg text-[#003333]">
+                {surahName} · Verse {verseNumber}
               </span>
             </div>
           </div>
@@ -46,7 +42,7 @@ export default function QuranCitationCard({
             href={alislamUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 sm:gap-2 text-xs text-lime hover:text-white font-semibold transition-colors bg-white/10 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl border border-white/15 hover:bg-white/15"
+            className="inline-flex items-center gap-1.5 text-xs text-[#003333] hover:text-[#027c68] font-semibold transition-colors bg-white px-3.5 py-2 rounded-lg border border-stone-300"
           >
             <span>Read on AlIslam.org</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -54,17 +50,17 @@ export default function QuranCitationCard({
         </div>
 
         {/* English Translation */}
-        <div className="text-sm sm:text-lg text-white/90 leading-relaxed font-sans border-l-3 border-lime pl-4 sm:pl-5 py-1">
+        <blockquote className="text-base sm:text-xl text-stone-800 leading-relaxed font-serif italic border-l-4 border-[#c5a049] pl-4 sm:pl-5 py-1">
           &ldquo;{englishText}&rdquo;
-          <span className="block text-[11px] sm:text-xs text-white/50 mt-2 font-normal">
+          <span className="block text-xs text-stone-500 mt-2 font-sans not-italic">
             — English Translation by Maulvi Sher Ali (ra), AlIslam.org
           </span>
-        </div>
+        </blockquote>
 
         {/* Editorial Context Note */}
         {contextNote && (
-          <div className="pt-2 text-xs text-white/70 font-sans leading-relaxed">
-            <strong className="text-lime">Context:</strong> {contextNote}
+          <div className="pt-1 text-xs text-stone-600 font-sans leading-relaxed">
+            <strong className="text-[#003333]">Context:</strong> {contextNote}
           </div>
         )}
       </div>

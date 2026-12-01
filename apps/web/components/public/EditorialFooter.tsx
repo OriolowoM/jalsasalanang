@@ -76,20 +76,19 @@ export default function EditorialFooter() {
             </h4>
             <ul className="space-y-2.5 text-xs text-white/70 font-medium">
               <li>
-                <Link href="/press-release" className="text-lime font-bold hover:underline flex items-center justify-between">
-                  <span>📰 Official Press Release (72nd Jalsa)</span>
-                  <span className="text-[9px] bg-teal-600/50 text-lime font-bold px-1.5 py-0.5 rounded">New</span>
+                <Link href="/press-release" className="text-white font-semibold hover:text-gold transition-colors flex items-center justify-between">
+                  <span>Official Press Release (72nd Jalsa)</span>
+                  <span className="text-[9px] bg-white/10 text-emerald-100 font-bold px-1.5 py-0.5 rounded">New</span>
                 </Link>
               </li>
               <li>
-                <Link href="/speeches/press-conference-72nd-jalsa-salana-2026" className="text-white hover:text-lime transition-colors flex items-center justify-between">
+                <Link href="/speeches/press-conference-72nd-jalsa-salana-2026" className="text-white/85 hover:text-gold transition-colors flex items-center justify-between">
                   <span>Respected Amir Sahib&apos;s Press Conference Address</span>
-                  <span className="text-[9px] bg-teal-600/50 text-lime font-bold px-1.5 py-0.5 rounded">Address</span>
+                  <span className="text-[9px] bg-white/10 text-emerald-100 font-bold px-1.5 py-0.5 rounded">Address</span>
                 </Link>
               </li>
               <li>
-                <Link href="/registration" className="text-lime font-bold hover:underline flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-lime animate-ping"></span>
+                <Link href="/registration" className="text-white font-semibold hover:text-gold transition-colors flex items-center gap-2">
                   Registration &amp; Tags Hub 2026
                 </Link>
               </li>
@@ -130,8 +129,8 @@ export default function EditorialFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/jalsa-radio" className="text-lime hover:underline font-bold transition-colors flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping" />
+                <Link href="/jalsa-radio" className="text-white/90 hover:text-gold font-semibold transition-colors flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                   <span>Jalsa Radio 102.5 FM (Story &amp; Live)</span>
                 </Link>
               </li>

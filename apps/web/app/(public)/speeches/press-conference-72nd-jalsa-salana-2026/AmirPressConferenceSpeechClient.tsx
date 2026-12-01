@@ -12,7 +12,6 @@ import {
   Check, 
   ChevronRight, 
   BookOpen, 
-  Sparkles, 
   Quote, 
   ArrowLeft, 
   ArrowRight, 
@@ -172,9 +171,8 @@ export default function AmirPressConferenceSpeechClient() {
 
               {/* Title & Metadata */}
               <div className="flex-grow text-center md:text-left mt-2 md:mt-0">
-                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#c5a049]/20 border border-[#c5a049]/40 text-[#c5a049] text-xs font-bold tracking-widest uppercase mb-3">
-                  <Sparkles className="w-3 h-3" />
-                  <span>Official Press Conference Address</span>
+                <div className="text-[11px] font-bold tracking-widest uppercase text-[#dfc792] mb-2">
+                  Official Press Conference Address
                 </div>
 
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-black text-[#faf8f5] leading-tight">
@@ -589,7 +587,7 @@ export default function AmirPressConferenceSpeechClient() {
             {/* SECTION 7: A Call for Collective Responsibility */}
             <section className="space-y-5 pt-6 border-t border-[#003333]/10">
               <div className="flex items-center space-x-3 text-[#003333]">
-                <Sparkles className="w-6 h-6 text-[#c5a049] flex-shrink-0" />
+                <HeartHandshake className="w-6 h-6 text-[#c5a049] flex-shrink-0" />
                 <h2 className="text-2xl sm:text-3xl font-serif font-black tracking-tight">
                   A Call for Collective Responsibility
                 </h2>

@@ -38,32 +38,20 @@ export default function CountdownSection() {
   }, []);
 
   return (
-    <section className="py-10 sm:py-20 lg:py-28 bg-forest relative overflow-hidden">
-      {/* Subtle organic texture */}
-      <div className="absolute inset-0 bg-islamic-stars opacity-30 pointer-events-none" />
-
-      {/* Decorative: soft gradient orbs */}
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-teal/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-lime/5 rounded-full blur-[100px] pointer-events-none" />
-
+    <section className="py-12 sm:py-20 bg-[#003333] relative overflow-hidden">
       {/* Background emblem watermark */}
-      <div className="absolute -right-16 -bottom-16 w-[400px] h-[400px] opacity-[0.04] pointer-events-none">
+      <div className="absolute -right-16 -bottom-16 w-[380px] h-[380px] opacity-[0.04] pointer-events-none">
         <Image src="/images/jalsa-emblem.png" alt="" fill className="object-contain" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
           {/* ── Left: Edition Details (7 cols) ── */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-8">
-            {/* Badge row */}
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal/15 text-lime border border-teal/30 text-[10px] sm:text-[11px] font-display font-bold tracking-widest uppercase">
-                <span>Official 72nd National Convention</span>
-              </div>
-
-              <div className="bg-white/95 px-3 py-1 rounded-xl inline-flex items-center border border-white/20">
-                <div className="relative h-7 sm:h-9 w-32 sm:w-44">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="bg-white px-3 py-1 rounded-lg inline-flex items-center">
+                <div className="relative h-7 sm:h-8 w-32 sm:w-40">
                   <Image
                     src="/images/jalsa72-logo.jpg"
                     alt="Official 72nd Jalsa Salana Nigeria 2026 Logo"
@@ -73,58 +61,56 @@ export default function CountdownSection() {
                   />
                 </div>
               </div>
-            </div>
-
-            {/* Main heading */}
-            <div>
-              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-lime/80 block mb-1.5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#d4c49a]">
                 December 18–20, 2026 · Jamia Ahmadiyya Ilaro
               </span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-display-xl text-white leading-tight">
+            </div>
+
+            <div>
+              <h2 className="font-serif font-bold text-3xl sm:text-5xl text-white leading-tight">
                 72nd Jalsa Salana Nigeria
               </h2>
             </div>
 
-            {/* Quranic Citation Card — Clean English translation with dignified gold accent */}
-            <div className="relative p-5 sm:p-7 rounded-2xl bg-forest-950/70 border border-teal/20 backdrop-blur-sm border-l-4 border-l-gold">
-              <div className="text-xs sm:text-sm text-white/90 italic leading-relaxed font-sans">
+            {/* Quranic Citation */}
+            <div className="p-5 sm:p-6 rounded-lg bg-[#002828] border border-white/10 border-l-4 border-l-[#c5a049]">
+              <div className="text-sm sm:text-base text-white/90 italic leading-relaxed font-serif">
                 &ldquo;Verily, Allah enjoins justice, and the doing of good to others; and giving like kindred; and forbids indecency, and evil, and rebellion...&rdquo;
               </div>
-              <div className="flex flex-wrap items-center justify-between text-[11px] font-sans text-lime mt-2.5 pt-2.5 border-t border-white/10 font-bold tracking-wide gap-2">
+              <div className="flex flex-wrap items-center justify-between text-xs text-[#dfc792] mt-3 pt-2.5 border-t border-white/10 font-semibold gap-2">
                 <span>Holy Qur&apos;an, Surah An-Nahl (16:91)</span>
-                <span className="text-[10px] text-white/60 uppercase tracking-widest font-medium">72nd Convention Theme Foundation</span>
+                <span className="text-[10px] text-white/60 uppercase tracking-wider font-normal">Convention Theme Foundation</span>
               </div>
             </div>
 
-            {/* Theme */}
-            <p className="text-white/70 text-xs sm:text-base leading-relaxed max-w-2xl font-sans">
-              Official Theme: <strong className="text-white">Observing Justice and Human Rights: The foundation for true Global Peace</strong>. Convening tens of thousands of delegates, international dignitaries, and academic researchers under the guidance of Khilafat-e-Ahmadiyya.
+            <p className="text-white/80 text-sm sm:text-base leading-relaxed max-w-2xl font-sans">
+              Theme: <strong className="text-white">Observing Justice and Human Rights: The foundation for true Global Peace</strong>. Convening delegates, scholars, traditional leaders, and guests under the guidance of Khilafat-e-Ahmadiyya.
             </p>
 
-            {/* Meta chips */}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-white/70">
-              <span className="flex items-center gap-1.5 bg-teal/15 px-3 py-1.5 rounded-xl border border-teal/20">
-                <MapPin className="w-3.5 h-3.5 text-lime" />
+            <div className="flex flex-wrap items-center gap-4 text-xs text-white/80">
+              <span className="flex items-center gap-1.5">
+                <MapPin className="w-4 h-4 text-[#c5a049]" />
                 <span>Jamia Ahmadiyya Ilaro, Ogun State</span>
               </span>
-              <span className="flex items-center gap-1.5 bg-teal/15 px-3 py-1.5 rounded-xl border border-teal/20">
-                <Users className="w-3.5 h-3.5 text-lime" />
+              <span className="text-white/30">·</span>
+              <span className="flex items-center gap-1.5">
+                <Users className="w-4 h-4 text-[#c5a049]" />
                 <span>45,000+ Expected Attendees</span>
               </span>
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
               <Link
                 href="/registration"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-teal hover:bg-teal-600 text-white font-bold text-xs sm:text-sm transition-all shadow-glow-teal hover:shadow-lg active:scale-[0.98] text-center"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#c5a049] hover:bg-[#b38e47] text-[#002222] font-bold text-xs sm:text-sm transition-colors text-center"
               >
                 <span>Register Your Household</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/editions/2026"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs sm:text-sm transition-colors border border-white/15 text-center"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white/10 hover:bg-white/15 text-white font-semibold text-xs sm:text-sm transition-colors border border-white/20 text-center"
               >
                 <span>Explore 2026 Hub</span>
               </Link>
@@ -135,51 +121,41 @@ export default function CountdownSection() {
           </div>
 
           {/* ── Right: Countdown (5 cols) ── */}
-          <div className="lg:col-span-5 bg-forest-950/50 backdrop-blur-xl p-5 sm:p-8 lg:p-10 rounded-3xl sm:rounded-4xl border border-teal/15 relative">
-            <div className="flex items-center justify-between mb-6 pb-3 border-b border-white/10">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-lime animate-ping" />
-                <h3 className="font-display font-bold text-[11px] sm:text-xs tracking-[0.15em] uppercase text-lime">
-                  Opening Session Countdown
-                </h3>
-              </div>
-              <span className="text-[10px] font-bold uppercase tracking-wider bg-teal/20 text-lime px-2.5 py-0.5 rounded-full border border-teal/30">
-                December 18, 2026
+          <div className="lg:col-span-5 bg-[#002626] p-6 sm:p-8 rounded-xl border border-white/15">
+            <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
+              <h3 className="font-display font-bold text-xs tracking-[0.14em] uppercase text-[#dfc792]">
+                Opening Session Countdown
+              </h3>
+              <span className="text-[11px] font-semibold text-white/80">
+                Dec 18, 2026
               </span>
             </div>
 
-            <div className="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+            <div className="grid grid-cols-4 gap-2.5 text-center">
               {[
                 { value: timeLeft.days, label: 'Days' },
                 { value: timeLeft.hours, label: 'Hours' },
                 { value: timeLeft.minutes, label: 'Mins' },
                 { value: timeLeft.seconds, label: 'Secs' },
-              ].map((item, idx) => (
+              ].map((item) => (
                 <div
                   key={item.label}
-                  className={`bg-forest-900/80 rounded-2xl p-2.5 sm:p-4 border border-teal/15 group ${
-                    idx === 3 ? 'border-teal/30' : ''
-                  }`}
+                  className="bg-[#003333] rounded-lg p-3 sm:p-4 border border-white/10"
                 >
-                  <div className={`font-display font-extrabold text-2xl sm:text-4xl transition-colors ${
-                    idx === 3 ? 'text-lime animate-pulse' : 'text-white group-hover:text-lime'
-                  }`}>
+                  <div className="font-serif font-bold text-2xl sm:text-4xl text-white tabular-nums">
                     {item.value}
                   </div>
-                  <div className="text-[9px] sm:text-[10px] font-display font-bold text-white/50 uppercase tracking-wider mt-1 sm:mt-1.5">
+                  <div className="text-[10px] font-semibold text-white/60 uppercase tracking-wider mt-1">
                     {item.label}
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
-              <span className="flex items-center gap-1.5 text-[11px]">
-                <span className="w-1.5 h-1.5 rounded-full bg-lime" />
-                <span>MTA International Broadcast</span>
-              </span>
-              <span className="text-[10px] uppercase font-bold text-lime/80 font-mono">
-                Jamia Ilaro, NG
+            <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/70">
+              <span>Live on MTA International</span>
+              <span className="text-[11px] font-medium text-[#dfc792]">
+                Ilaro, Ogun State
               </span>
             </div>
           </div>

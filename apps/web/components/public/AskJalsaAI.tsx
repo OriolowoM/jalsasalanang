@@ -3,12 +3,12 @@
 import React, { useState, useRef, useEffect, useContext, useMemo } from 'react';
 import Link from 'next/link';
 import {
-  Sparkles,
+  HelpCircle,
+  MessageSquare,
   X,
   Send,
   Mic,
   MicOff,
-  Bot,
   User,
   ExternalLink,
   RefreshCw,
@@ -19,6 +19,7 @@ import {
   PhoneCall,
   MapPin,
   Music,
+  Loader2,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AudioPlayerContext } from '@/context/AudioPlayerContext';
@@ -492,28 +493,17 @@ export default function AskJalsaAI() {
       >
         <button
           onClick={() => setIsOpen(true)}
-          className="group relative flex items-center gap-3 px-5 py-3.5 bg-[#003333] hover:bg-[#002626] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 border-2 border-gold/70 ring-2 ring-forest/20"
-          title="Open Jalsa Companion AI"
-          aria-label="Open Jalsa Companion AI"
+          className="group relative flex items-center gap-2.5 px-4 py-3 bg-[#003333] hover:bg-[#027c68] text-white rounded-full shadow-lg transition-colors border border-[#c5a049]/60"
+          title="Open Jalsa Help Desk"
+          aria-label="Open Jalsa Help Desk"
         >
-          <div className="relative">
-            <Sparkles className="w-5 h-5 text-gold-metallic group-hover:rotate-12 transition-transform duration-300" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-lime rounded-full animate-ping" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-lime rounded-full" />
-          </div>
+          <HelpCircle className="w-4 h-4 text-[#dfc792]" />
 
           <div className="text-left flex flex-col">
-            <span className="font-display font-extrabold text-xs tracking-wider text-white drop-shadow-sm uppercase">
-              Ask Jalsa AI
-            </span>
-            <span className="text-[9px] font-sans font-medium text-lime/90 -mt-0.5">
-              Smart Concierge
+            <span className="font-display font-bold text-xs tracking-wide text-white">
+              Jalsa Help Desk
             </span>
           </div>
-
-          <span className="text-[10px] font-display font-bold uppercase px-2 py-0.5 rounded-full bg-gold/20 text-gold-foil border border-gold/40">
-            Guide
-          </span>
         </button>
       </div>
 
@@ -540,22 +530,19 @@ export default function AskJalsaAI() {
               className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-teal/20 flex flex-col max-h-[85vh] sm:max-h-[88vh] overflow-hidden z-10"
             >
               {/* Header */}
-              <div className="p-4 sm:p-5 bg-gradient-to-r from-forest-950 via-forest to-forest-900 text-white flex items-center justify-between border-b border-teal/20">
+              <div className="p-4 sm:p-5 bg-[#003333] text-white flex items-center justify-between border-b border-white/10">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-teal/30 border border-lime/40 flex items-center justify-center text-lime shadow-soft">
-                    <Bot className="w-5 h-5 text-lime" />
+                  <div className="w-10 h-10 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-[#dfc792]">
+                    <MessageSquare className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="font-display font-extrabold text-base tracking-wide text-white">
-                        Jalsa Companion
+                      <h3 className="font-serif font-bold text-base text-white">
+                        Jalsa Convention Help Desk
                       </h3>
-                      <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-lime text-forest-950 font-sans uppercase">
-                        AI Active
-                      </span>
                     </div>
-                    <p className="text-[11px] text-white/70">
-                      Smart logistics, convention guidance &amp; scholarly archives
+                    <p className="text-[11px] text-white/75">
+                      Convention logistics, programme schedules &amp; official archives
                     </p>
                   </div>
                 </div>
@@ -599,8 +586,8 @@ export default function AskJalsaAI() {
                     className={`flex gap-3 ${m.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                   >
                     {m.sender === 'assistant' && (
-                      <div className="w-8 h-8 rounded-full bg-teal text-white flex items-center justify-center flex-shrink-0 mt-1 shadow-sm">
-                        <Sparkles className="w-4 h-4 text-lime" />
+                      <div className="w-8 h-8 rounded-full bg-[#003333] text-white flex items-center justify-center flex-shrink-0 mt-1">
+                        <HelpCircle className="w-4 h-4 text-[#dfc792]" />
                       </div>
                     )}
 
@@ -669,32 +656,32 @@ export default function AskJalsaAI() {
                     animate={{ opacity: 1 }}
                     className="flex gap-3 justify-start"
                   >
-                    <div className="w-8 h-8 rounded-full bg-teal text-white flex items-center justify-center flex-shrink-0 mt-1">
-                      <Sparkles className="w-4 h-4 text-lime animate-spin" />
+                    <div className="w-8 h-8 rounded-full bg-[#003333] text-white flex items-center justify-center flex-shrink-0 mt-1">
+                      <Loader2 className="w-4 h-4 text-[#dfc792] animate-spin" />
                     </div>
                     <div className="bg-white border border-surface-border rounded-2xl rounded-tl-none p-4 shadow-soft">
                       <div className="flex items-center gap-2 text-xs text-ink-muted font-medium">
                         <span className="w-2 h-2 rounded-full bg-teal animate-bounce" />
                         <span className="w-2 h-2 rounded-full bg-teal animate-bounce [animation-delay:0.2s]" />
                         <span className="w-2 h-2 rounded-full bg-teal animate-bounce [animation-delay:0.4s]" />
-                        <span className="ml-1">Consulting Jalsa knowledge base...</span>
+                        <span className="ml-1">Checking Jalsa handbook &amp; records...</span>
                       </div>
                     </div>
                   </motion.div>
                 )}
 
-                {/* Time-Aware Quick Guidance Cards (Kills blank chat box on start) */}
+                {/* Time-Aware Quick Guidance Cards */}
                 {messages.length <= 1 && (
                   <motion.div
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.15 }}
-                    className="mt-2 rounded-2xl bg-[#f4f7f5] border border-[#d9e5e0] p-3.5 sm:p-4"
+                    className="mt-2 rounded-xl bg-[#f4f7f5] border border-[#d9e5e0] p-3.5 sm:p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-1.5 mb-3">
                       <div className="flex items-center gap-1.5 text-xs font-bold text-[#003333]">
-                        <Sparkles className="w-3.5 h-3.5 text-[#027c68]" />
-                        <span>Instant Jalsa Assistance</span>
+                        <HelpCircle className="w-3.5 h-3.5 text-[#027c68]" />
+                        <span>Common Attendee Questions</span>
                       </div>
                       <span className="text-[10px] font-semibold text-[#027c68] bg-[#e3ece7] px-2.5 py-0.5 rounded-full">
                         {timePrompts.timeLabel.split('(')[0].trim()}

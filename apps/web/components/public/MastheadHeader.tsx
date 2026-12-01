@@ -72,18 +72,18 @@ export default function MastheadHeader() {
             <div className="flex items-center gap-2 sm:gap-4 text-[10px] font-display tracking-widest text-white/80 flex-shrink-0">
               <Link
                 href="/press-release"
-                className="hidden sm:inline-flex items-center gap-1 text-[9px] sm:text-[10px] text-lime hover:text-white bg-teal/30 hover:bg-teal/50 px-2 sm:px-2.5 py-0.5 rounded-full border border-teal/40 transition-colors uppercase font-bold tracking-wider"
+                className="hidden sm:inline-flex items-center gap-1 text-[10px] text-emerald-100 hover:text-white bg-white/10 hover:bg-white/20 px-2.5 py-0.5 rounded border border-white/15 transition-colors uppercase font-semibold tracking-wider"
               >
-                <span>📰 Press Release</span>
+                <span>Press Release</span>
               </Link>
               <span className="hidden sm:inline text-white/20">|</span>
-              <Link href="/live-feed" className="hidden xs:flex items-center gap-1.5 text-white hover:text-lime transition-colors">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
+              <Link href="/live-feed" className="hidden xs:flex items-center gap-1.5 text-white hover:text-emerald-200 transition-colors">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-500"></span>
                 <span className="font-sans font-bold uppercase tracking-wider text-[10px] text-red-300">Live</span>
               </Link>
               <span className="hidden sm:inline text-white/20">|</span>
               <span className="hidden md:inline text-white/60">OFFICIAL PUBLICATION</span>
-              <span className="font-bold text-lime bg-teal/20 px-2 sm:px-2.5 py-0.5 rounded-full border border-teal/30 text-[9px] sm:text-[10px] whitespace-nowrap">
+              <span className="font-semibold text-emerald-100 bg-white/10 px-2.5 py-0.5 rounded border border-white/15 text-[9px] sm:text-[10px] whitespace-nowrap">
                 72ND JALSA 2026
               </span>
             </div>
@@ -149,13 +149,12 @@ export default function MastheadHeader() {
               </kbd>
             </button>
 
-            {/* Jalsa 2026 Registration Button with Modern Teal Glow */}
+            {/* Jalsa 2026 Registration Button */}
             <Link
               href="/registration"
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-1.5 sm:py-2 rounded-full bg-teal hover:bg-teal-600 text-white transition-all text-xs font-bold shadow-glow-teal hover:scale-105 active:scale-95 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-lg bg-forest hover:bg-teal text-white transition-colors text-xs font-bold whitespace-nowrap shadow-sm"
               title="72nd Jalsa Salana Nigeria Registration Hub"
             >
-              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-lime animate-ping"></span>
               <span>Register</span>
             </Link>
 
@@ -414,7 +413,7 @@ export default function MastheadHeader() {
                       <div>
                         <div className="font-semibold flex items-center gap-1.5">
                           <span>Jalsa Radio 102.5 FM</span>
-                          <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+                          <span className="w-2 h-2 rounded-full bg-rose-500" />
                         </div>
                         <div className="text-[11px] text-ink-muted font-sans">From MKAN Radio to 25km wireless engine</div>
                       </div>
@@ -453,12 +452,10 @@ export default function MastheadHeader() {
             {/* Right Meta Links */}
             <div className="flex items-center gap-3 py-3 text-xs font-semibold text-ink-muted">
               <Link href="/dashboard" className="text-teal hover:text-forest transition-colors flex items-center gap-1 font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-teal animate-pulse" />
                 <span>Dashboard</span>
               </Link>
               <span>•</span>
               <Link href="/live-crowd" className="text-forest hover:text-teal transition-colors flex items-center gap-1 font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
                 <span>Live Map</span>
               </Link>
               <span>•</span>
@@ -635,7 +632,7 @@ export default function MastheadHeader() {
                     className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-surface-muted text-xs font-bold text-teal"
                   >
                     <span className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+                      <span className="w-2 h-2 rounded-full bg-rose-500" />
                       <span>Jalsa Radio (FM 102.5 / 104.5)</span>
                     </span>
                     <span className="text-[9px] bg-rose-50 text-rose-700 px-1.5 py-0.5 rounded font-extrabold uppercase">Live</span>
