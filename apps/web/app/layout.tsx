@@ -161,7 +161,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="image_src" href={OG_IMAGE_URL} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
