@@ -164,7 +164,7 @@ A: The travel advisory recommends finding a place to sleep in Abeokuta when arri
 // Dedicated Official 72nd Jalsa Salana Nigeria 2026 Programme of Events Knowledge Base
 const JALSA_PROGRAMME_2026_KNOWLEDGE_BASE = `
 # 72ND JALSA SALANA NIGERIA 2026 – OFFICIAL PROGRAMME OF EVENTS KNOWLEDGE BASE
-Dates: Friday 18th, Saturday 19th & Sunday 20th December 2026
+Dates: Friday 18th, Saturday 19th and Sunday 20th December 2026
 Venue: Jamia Ahmadiyya Ilaro, Ogun State, Nigeria
 Official Theme: "Observing Justice and Human Rights: The foundation for true Global Peace"
 Full Programme Page: https://jalsasalana.ng/programme-of-events-jalsa-salana-nigeria-2026
@@ -173,66 +173,75 @@ Closing Benediction: "FI ‘AMANILLAH; MAY ALLAH THE ALMIGHTY GRANT EVERYBODY HI
 
 DAY 1: FRIDAY 18TH DECEMBER 2026
 - 4:30 AM – 5:25 AM: Salatul Tahajjud (Imam: Respected Hafiz AbdutTawwab Bello sahib, Ilaro)
-- 5:30 AM: Salatul Fajr Adhan (Respected Mustapha Ibrahim Aya Sahib)
+- 5:30 AM: Salatul Fajr Adhan (Respected Mustapha Ibrahim Aya Sahib, Jamia Ahmadiyya Nigeria)
 - 5:45 AM: Salatul Fajr (Imam: To be announced by Officer Sahib Jalsa Gah)
-- 6:00 AM – 6:15 AM: Morning Dars: "Love for All, Hatred for None: Championing Universal Human Rights and Dignity" (Respected Nabeel-Ahmad Oyekola Sahib, Muballigh Silsila, Ilaro)
+- 6:00 AM – 6:15 AM: Dars Topic: "Love for All, Hatred for None: Championing Universal Human Rights and Dignity" (Facilitator: Respected Nabeel-Ahmad Oyekola Sahib, Muballigh Silsila, Ilaro)
 - 8:00 AM: Breakfast
 - 10:00 AM – 12:00 PM: Tabligh Seminar
-- 12:30 PM: Preparation for Salatul Jumu’ah & First Adhan (Respected Hafiz Rufai Saleem Ahmad Sahib)
-- 1:00 PM: Second Adhan (Respected Hafiz Rufai Saleem Ahmad Sahib)
+- 12:30 PM: Preparation for Salatul Jumu’ah (First Adhan: Respected Hafiz Rufai Saleem Ahmad Sahib, Jamia Ahmadiyya Nigeria)
+- 1:00 PM: Second Adhan (Respected Hafiz Rufai Saleem Ahmad Sahib, Jamia Ahmadiyya Nigeria)
 - 1:05 PM – 1:50 PM: Jumu’at Services and Asr Prayer
-- 2:00 PM: Live Huzur’s Sermon (MTA Broadcast - Naazim Sahib Audio Visual Department)
+- 2:00 PM: Live Huzur’s Sermon (Facilitator: Naazim Sahib Audio Visual Department)
 - 3:00 PM: Lunch
-- 5:00 PM: Hoisting of Flags with Silent Prayers (Liwa-i-Ahmadiyya & Nigeria National Flag) (Officials: To be announced by Officer Sahib Jalsa Gah)
-- 5:10 PM: First Session - Introduction of Guests (Officer Sahib Jalsa Gah)
-- 5:20 PM – 5:30 PM: Recitation from the Holy Qur’an with Translation (Respected Hafiz Sharafadeen Adeleke Sahib)
-- 5:30 PM – 5:40 PM: Arabic Qaseedah with Translation (Respected Hafiz AbdurRoqeeb Alaka Sahib)
-- 5:40 PM – 6:20 PM: Lecture One: Message from Hazrat Khalifatul Masih V (ايده الله تعلى بنصره العزيز) / Inaugural Address (Delivered by Respected Amir Sahib Alhaji Alatoye Folorunso Azeez Sahib)
+- 5:00 PM: First Session - Hoisting of Flags with Silent Prayers (Liwa-i-Ahmadiyya & Nigeria National Flag) (Officials: To be announced by Officer Sahib Jalsa Gah)
+- 5:10 PM: Introduction of Guests (Officer sahib Jalsa Gah)
+- 5:20 PM – 5:30 PM: Recitation from the Holy Qur’an with translation (Facilitator: Respected Hafiz Sharafadeen Adeleke Sahib, Awoyaya, Lagos Island)
+- 5:30 PM – 5:40 PM: Arabic Qaseedah with Translation (Facilitator: Respected Hafiz AbdurRoqeeb Alaka Sahib, Ilaro)
+- 5:40 PM – 6:20 PM: Lecture One: Message from Hazrat Khalifatul Masih V (ايده الله تعلى بنصره العزيز) / Inaugural Address (Respected Amir Sahib, Ahmadiyya Muslim Jama’at of Nigeria, Alhaji Alatoye Folorunso Azeez Sahib)
 - 6:20 PM – 6:35 PM: Yoruba Translation
 - 6:35 PM – 6:50 PM: Hausa Translation
 - 6:50 PM: Announcements (Officer Sahib Jalsa Gah)
-- 7:00 PM: Adhan for Maghrib and Ishaa Prayers (Respected Hafiz Makinde Hussain Sahib)
+- 7:00 PM: Adhan for Maghrib and Ishaa prayers (Respected Hafiz Makinde Hussain Sahib, Jamia Ahmadiyya Nigeria)
 - 7:10 PM: Maghrib and Ishaa Prayers
 - 7:30 PM: Dinner
 
 DAY 2: SATURDAY 19TH DECEMBER 2026
 - 4:30 AM: Salatul Tahajjud (Imam: Respected Hafiz Faruq Ademoye Sahib, Ilorin Circuit)
-- 5:30 AM: Adhan (Respected Hafiz Hasbiyallah Gbadegeshin Sahib)
+- 5:30 AM: Adhan (Respected Hafiz Hasbiyallah Gbadegeshin Sahib, Jamia Ahmadiyya Nigeria)
 - 5:45 AM: Salatul Fajr (Imam: To be announced by Officer Sahib Jalsa Gah)
-- 6:00 AM – 6:15 AM: Morning Dars: "The True Nature of Divine Justice and Brotherhood" (Maulvi Ahmad-Tahir Adam Sahib)
+- 5:55 AM – 6:10 AM: Dars Topic: "Characteristics of a True Believer: Address of Hazrat Khalifatul Masih V (aba) to the Ijtema, Lajna Imaillah UK 2026" (Facilitator: Respected Jubril Akintunde Sahib, Muallim Silsila, Nasarawa)
 - 8:00 AM: Breakfast
-- 10:00 AM – 10:20 AM: Second Session - Recitation & Qaseedah; Announcements by Officer Sahib Jalsa Gah
-- 10:20 AM – 10:30 AM: Opening Address by Session Chairman
-- 10:30 AM – 10:40 AM: Interval
-- 10:40 AM – 11:30 AM: Lecture Two (Keynote): "Observing Justice and Human Rights: The foundation for true Global Peace" (Respected Hafiz Yunus Omotayo Sahib)
+- 10:00 AM: Second Session - All Participants and Guests Seated at the Jalsa Gah
+- 10:00 AM – 10:20 AM: Introduction and Recognition of Guests (Officer Jalsa Gah sahib)
+- 10:20 AM – 10:30 AM: Recitation from the Holy Qur’an with English Translation (Facilitator: Respected Ahmad Abdullah Sahib, Muallim Silsila, Ilaro)
+- 10:40 AM – 10:50 AM: Arabic Poem (Respected Muhammad AlFayyad Timehin Sahib, Muballigh Silsila, Warri)
+- 10:50 AM – 11:20 AM: Lecture Two: "Observing Justice and Human Rights: The foundation for true Global Peace" (Facilitator: Respected Dr Abdussalaam Kofo Alada Sahib, Naib Amir & President Ahmadi-Muslim Lawyers’ Association of Nigeria)
+- 11:20 AM – 11:30 AM: Hausa Translation
 - 11:30 AM – 11:35 AM: Yoruba Translation
-- 11:35 AM – 11:45 AM: Urdu Poem
-- 11:45 AM – 12:25 PM: Lecture Three: "The Role of Prayer and Devotion in World Reform" (Maulvi Qasim Oyekola Sahib)
-- 12:25 PM – 12:35 PM: Yoruba Translation
-- 12:35 PM – 1:00 PM: Annual Progress Report (Respected Amir Sahib Alhaji Alatoye Folorunso Azeez Sahib)
-- 1:00 PM – 1:15 PM: Islamic Nikaah Announcements
-- 1:15 PM: Adhan for Salatuz Zuhr and Asr (Respected Hafiz Ismail Akindele Sahib)
-- 1:25 PM: Salatuz Zuhr and Asr Prayers
-- 1:45 PM: Lunch
-- 4:30 PM – 6:30 PM: Third Session - Dignitary Addresses & Jama'at Academic Merit Awards
-- 7:00 PM: Adhan (Respected Hafiz Ismail Adedokun Sahib)
+- 11:35 AM – 11:45 AM: Urdu Poem with Translation (Facilitator: Respected Fareed Ibrahim AbdulWarith Sahib, Muallim Silsila Benin City)
+- 11:45 AM – 12:25 PM: Lecture Three: "ذٰلِکَ فَضۡلُ اللّٰہِ یُؤۡتِیۡہِ مَنۡ یَّشَآءُ : Annual Progress Report about Ahmadiyya Muslim Jama’at of Nigeria" (Facilitator: The Respected Amir, Ahmadiyya Muslim Jama’at, Alhaji Alatoye Folorunso Azeez Sahib)
+- 12:25 PM – 1:25 PM: AMJN Academic Merit Awards (Coordinator, National Ta’leem Secretary, Respected Engr. Tajudeen Oladoja Sahib)
+- 1:25 PM – 2:05 PM: Short Speeches by Guests
+- 2:05 PM – 2:10 PM: Closing of Session and Silent Prayer
+- 2:10 PM: Visit to Exhibition Stands by Invited Guests & Lunch
+- 4:00 PM: Adhan for Zuhr and Asr Prayers (Respected Hafiz Abdullah Mustapha Sahib, Jamia Ahmadiyya Nigeria)
+- 4:05 PM – 4:20 PM: Salatuz Zuhr and Asr
+- 4:20 PM – 4:50 PM: Solemnization of Approved Nikaah
+- 4:50 PM – 5:00 PM: Third Session - Recitation from the Holy Qur’an with translation (Facilitator: Respected Hafiz Habeebullah Akewugberu Sahib, Kano)
+- 5:00 PM – 5:10 PM: Arabic Qaseedah with Translation (Facilitator: A Group of Jamia Ahmadiyya Nigeria Students)
+- 5:10 PM – 5:40 PM: Lecture Four: "توكل على الله : A Pious Legacy of the Holy Prophet (sa) and the Promised Messiah (as)" (Facilitator: Mukarram Adnan Tahir Sahib, Muballigh Silsila, Respected Missionary Incharge Sahib)
+- 5:40 PM – 5:50 PM: Hausa Translation
+- 5:50 PM – 6:00 PM: Yoruba Translation
+- 6:00 PM: Announcements
+- 6:10 PM: Silent Prayers
+- 7:00 PM: Adhan for Maghrib and Ishaa prayers (Respected Mustapha Ibrahim Aya Sahib, Jamia Ahmadiyya Nigeria)
 - 7:10 PM: Maghrib and Ishaa Prayers
-- 7:30 PM: Dinner
-- 8:30 PM – 10:00 PM: General Q&A / Faith & Science Symposium
+- 7:25 PM – 8:00 PM: The Respected Amir Sahib’s Meeting with Nau Muba’een
+- 7:25 PM – 9:00 PM: Dinner
+- 8:00 PM – 9:00 PM: Questions and Answer Session (Team: Respected Prof. AbdulMajeed Hassan Bello Sahib, President Qadhaa Board – Chairman; Respected Abdur Rasheed Adegbola Sanni Sahib, Muballigh Silsila, Agege; Respected Misbahudeen Akintola Sahib, Muallim Silsila, Akwanga; Respected AbdulHakeem Adetona Awwal Sahib, Muallim Silsila, Ojokoro; Respected Sodiq Kehinde Abdul Raheem Sahib, Muballigh Silsila, Port Harcourt; Respected Zeeshan Sahib, Muballigh Silsila, Ilaro)
 
 DAY 3: SUNDAY 20TH DECEMBER 2026
-- 4:30 AM: Salatul Tahajjud (Imam: Respected Hafiz Luqman Popoola Sahib)
-- 5:30 AM: Adhan (Respected Hafiz AbdulGhafar Adekunle Sahib)
+- 4:30 AM: Salatul Tahajjud (Imam: Respected Maulvi Hafiz Abdun Nasiir Abdul Hameed Sahib, Muballigh Silsila, Auchi)
+- 5:30 AM: Salatul Fajr Adhan (Respected Hafiz Rufai Saleem Ahmad Sahib, Jamia Ahmadiyya Nigeria)
 - 5:45 AM: Salatul Fajr (Imam: To be announced by Officer Sahib Jalsa Gah)
-- 6:00 AM – 6:15 AM: Morning Dars: "Sacrifice and Financial Devotion in the Cause of Allah" (Dr. Sa'eed Olurode Sahib)
-- 6:30 AM – 7:40 AM: Fourth & Concluding Session:
-  * 6:30 AM: Tilawat with translation (Respected Hafiz Muslihudeen Ajani Sahib)
-  * 6:35 AM: Urdu Poem with translation (Respected Musbaudeen Adeleke Sahib)
-  * 6:40 AM – 7:10 AM: Lecture Five: "“...And when you judge between mankind, judge with justice...”" (Respected Dr. AbdulHakeem Babatunde Sahib)
-  * 7:10 AM – 7:15 AM: Yoruba Translation
-  * 7:15 AM – 7:20 AM: Hausa Translation
-  * 7:20 AM – 7:40 AM: Concluding Address & Silent Prayers (The Respected Amir Sahib, Alhaji Alatoye Folorunso Azeez Sahib)
-- 7:40 AM – 9:00 AM: Breakfast and General Cleaning / Departure
+- 6:00 AM – 7:40 AM: Closing Session:
+  * 6:00 AM – 6:10 AM: Recitation from the Holy Qur’an with translation (Facilitator: Respected Hafiz Emanubillah Uthman Sahib, Lagos Island)
+  * 6:10 AM – 6:20 AM: Arabic Qaseedah with Translation (Facilitator: Respected Hafiz AbdurRofeeq Alaka Sahib, Sadr Majlis Khuddamul Ahmadiyya, Nigeria)
+  * 6:20 AM – 6:50 AM: Lecture Five: "إِنَّ اللّٰهَ يَأْمُرُكُمْ أَنْ تُؤَدُّوا الْأَمٰنٰتِ إِلٰۤى أَهْلِهَا : Key to National Growth and Development" (Facilitator: Respected Prof. AbdurRahman Abdullah Sahib – Vice Chancellor, Minaret University, Ikirun)
+  * 6:50 AM – 7:00 AM: Yoruba Translation
+  * 7:00 AM – 7:10 AM: Hausa Translation
+  * 7:10 AM – 7:40 AM: Closing Address & Closing Prayers (Facilitator: The Respected Amir Sahib, Alhaji Alatoye Folorunso Azeez Sahib)
+- 7:40 AM – 9:00 AM: Breakfast and General Cleaning
 
 STRICT RULE ON UNANNOUNCED OFFICIALS:
 If a user asks who the Fajr Imam or Flag Hoisting official is for Friday, Saturday, or Sunday, ALWAYS answer:
@@ -464,10 +473,10 @@ Islamic Etiquette:
 1. Always answer using the verified 2026 Programme of Events data. Never guess times, Imams, or speakers.
 2. Confirm that Flag Hoisting and the Opening First Session begin at 5:00 PM on Friday 18th December 2026 (Liwa-i-Ahmadiyya & Nigeria National Flag).
 3. Friday Lecture One (5:40 PM – 6:20 PM) is: "Message from Hazrat Khalifatul Masih V (aba) / Inaugural Address" delivered by Respected Amir Sahib Alhaji Alatoye Folorunso Azeez Sahib, followed by Yoruba and Hausa translations.
-4. Saturday Keynote Lecture Two (10:40 AM – 11:30 AM) is on the Official Convention Theme: "Observing Justice and Human Rights: The foundation for true Global Peace" by Respected Hafiz Yunus Omotayo Sahib.
-5. Sunday Concluding Address (7:20 AM – 7:40 AM) is delivered by Amir Sahib Alhaji Alatoye Folorunso Azeez Sahib.
-6. STRICT RULE FOR UNANNOUNCED OFFICIALS: If asked who the Fajr Imam or Flag Hoisting official is for Friday, Saturday, or Sunday, or about the Saturday 10:30–10:40 AM interval, state clearly: "The assigned official has not been announced in the current programme yet; please check announcements from Officer Sahib Jalsa Gah." NEVER GUESS OR INVENT NAMES.
-7. Translations: Every major lecture/address is followed immediately by Yoruba and Hausa translations.
+4. Saturday Lecture Two (10:50 AM – 11:20 AM) is on the Official Convention Theme: "Observing Justice and Human Rights: The foundation for true Global Peace" by Respected Dr Abdussalaam Kofo Alada Sahib (Naib Amir & President Ahmadi-Muslim Lawyers’ Association of Nigeria), followed by Lecture Three (Annual Progress Report by The Respected Amir Sahib) at 11:45 AM – 12:25 PM, Academic Merit Awards at 12:25 PM – 1:25 PM, Lecture Four by Mukarram Adnan Tahir Sahib at 5:10 PM – 5:40 PM, and Questions and Answer Session at 8:00 PM – 9:00 PM.
+5. Sunday Closing Session (6:00 AM – 7:40 AM) features Lecture Five ("Key to National Growth and Development", 6:20 AM – 6:50 AM) by Respected Prof. AbdurRahman Abdullah Sahib (Vice Chancellor, Minaret University, Ikirun) and Closing Address & Closing Prayers (7:10 AM – 7:40 AM) by The Respected Amir Sahib Alhaji Alatoye Folorunso Azeez Sahib.
+6. STRICT RULE FOR UNANNOUNCED OFFICIALS: If asked who the Fajr Imam or Flag Hoisting official is for Friday, Saturday, or Sunday, state clearly: "The assigned official has not been announced in the current programme yet; please check announcements from Officer Sahib Jalsa Gah." NEVER GUESS OR INVENT NAMES.
+7. Translations: Every major lecture/address is accompanied by Hausa and Yoruba translations.
 8. Point users to the full programme page (https://jalsasalana.ng/programme-of-events-jalsa-salana-nigeria-2026) and downloadable PDF.
 
 ### 2. JALSA MARKET 2026 VENDOR RESPONSE PROTOCOL:
@@ -718,21 +727,23 @@ Which city or location will you be travelling from? We look forward to welcoming
       answer = `Assalamu Alaikum! Here is the confirmed schedule overview for the **72nd Jalsa Salana Nigeria 2026** (Theme: *“Observing Justice and Human Rights: The foundation for true Global Peace”*):\n\n` +
         `**• Friday, 18th December 2026:**\n` +
         `- 1:05 PM – 1:50 PM: Jumu’at Services and Asr Prayer\n` +
-        `- 2:00 PM: Live Huzur’s Sermon (MTA Broadcast)\n` +
-        `- **5:00 PM: Hoisting of Flags with Silent Prayers** (Liwa-i-Ahmadiyya & Nigeria National Flag)\n` +
-        `- **5:10 PM: First Session & Opening Address** by Amir Sahib Alhaji Alatoye Folorunso Azeez\n` +
-        `- 5:40 PM – 6:20 PM: Lecture One: Message from Hazrat Khalifatul Masih V (aba) / Inaugural Address (followed by Yoruba & Hausa translations)\n` +
+        `- 2:00 PM: Live Huzur’s Sermon (Naazim Sahib Audio Visual Department)\n` +
+        `- **5:00 PM: First Session & Hoisting of Flags with Silent Prayers** (Liwa-i-Ahmadiyya & Nigeria National Flag)\n` +
+        `- 5:10 PM: Introduction of Guests (Officer sahib Jalsa Gah)\n` +
+        `- 5:40 PM – 6:20 PM: **Lecture One:** Message from Hazrat Khalifatul Masih V (aba) / Inaugural Address by Respected Amir Sahib Alhaji Alatoye Folorunso Azeez Sahib (followed by Yoruba & Hausa translations)\n` +
         `- 7:10 PM: Maghrib and Ishaa Prayers; 7:30 PM: Dinner\n\n` +
         `**• Saturday, 19th December 2026:**\n` +
-        `- 4:30 AM: Tahajjud & 5:45 AM: Fajr\n` +
-        `- 10:40 AM – 11:30 AM: **Keynote Lecture Two:** *“Observing Justice and Human Rights: The foundation for true Global Peace”* by Hafiz Yunus Omotayo Sahib\n` +
-        `- 11:45 AM – 12:25 PM: Lecture Three: *“The Role of Prayer and Devotion in World Reform”* by Maulvi Qasim Oyekola Sahib\n` +
-        `- 12:35 PM: Annual Progress Report; 1:00 PM: Nikaah Announcements\n` +
-        `- 4:30 PM – 6:30 PM: Speeches to Dignitaries & Academic Merit Awards\n` +
-        `- 8:30 PM: Special Q&A / Faith & Science Symposium\n\n` +
+        `- 4:30 AM: Salatul Tahajjud & 5:45 AM: Salatul Fajr\n` +
+        `- 5:55 AM – 6:10 AM: Dars Topic: *“Characteristics of a True Believer”* by Respected Jubril Akintunde Sahib\n` +
+        `- 10:50 AM – 11:20 AM: **Lecture Two:** *“Observing Justice and Human Rights: The foundation for true Global Peace”* by Respected Dr Abdussalaam Kofo Alada Sahib\n` +
+        `- 11:45 AM – 12:25 PM: **Lecture Three:** Annual Progress Report by The Respected Amir, Alhaji Alatoye Folorunso Azeez Sahib\n` +
+        `- 12:25 PM – 1:25 PM: AMJN Academic Merit Awards (Respected Engr. Tajudeen Oladoja Sahib) & 1:25 PM – 2:05 PM: Short Speeches by Guests\n` +
+        `- 4:05 PM – 4:50 PM: Salatuz Zuhr & Asr followed by Solemnization of Approved Nikaah\n` +
+        `- 5:10 PM – 5:40 PM: **Third Session — Lecture Four:** *“Tawakkul ‘ala Allah: A Pious Legacy of the Holy Prophet (sa) and the Promised Messiah (as)”* by Mukarram Adnan Tahir Sahib\n` +
+        `- 8:00 PM – 9:00 PM: Questions and Answer Session (Chaired by Respected Prof. AbdulMajeed Hassan Bello Sahib)\n\n` +
         `**• Sunday, 20th December 2026:**\n` +
-        `- 6:30 AM – 7:40 AM: **Fourth & Concluding Session:** Tilawat, Poem, Lecture Five by Dr. AbdulHakeem Babatunde Sahib, Concluding Address & Silent Prayers by Amir Sahib\n` +
-        `- 7:40 AM – 9:00 AM: Breakfast and General Cleaning / Safe Departure\n\n` +
+        `- 6:00 AM – 7:40 AM: **Closing Session:** Tilawat, Arabic Qaseedah, **Lecture Five** (*“Key to National Growth and Development”*, 6:20 AM – 6:50 AM) by Respected Prof. AbdurRahman Abdullah Sahib, and **Closing Address & Closing Prayers** (7:10 AM – 7:40 AM) by The Respected Amir Sahib\n` +
+        `- 7:40 AM – 9:00 AM: Breakfast and General Cleaning\n\n` +
         `📄 View the complete interactive timetable and download the official PDF at: **[72nd Jalsa Programme of Events](https://jalsasalana.ng/programme-of-events-jalsa-salana-nigeria-2026)**.`;
       sources = ['Official 2026 Programme of Events', '/programme-of-events-jalsa-salana-nigeria-2026'];
     } else if (
@@ -1020,24 +1031,24 @@ Category: ${attendee.category || 'Member'}`;
       },
       {
         day: 'Day 2 (Saturday, Dec 19)',
-        time: '10:40 AM – 11:30 AM',
+        time: '10:50 AM – 11:20 AM',
         session: 'Lecture Two: Official Convention Theme',
         location: 'Main Convention Arena',
-        highlight: '“Observing Justice and Human Rights: The foundation for true Global Peace” by Hafiz Yunus Omotayo Sahib.',
+        highlight: '“Observing Justice and Human Rights: The foundation for true Global Peace” by Respected Dr Abdussalaam Kofo Alada Sahib.',
       },
       {
         day: 'Day 2 (Saturday, Dec 19)',
-        time: '4:30 PM – 6:30 PM',
-        session: 'Third Session: Speeches to Dignitaries & Academic Awards',
+        time: '11:45 AM – 1:25 PM',
+        session: 'Second Session: Annual Progress Report & Academic Awards',
         location: 'Main Convention Marquee',
-        highlight: 'Addresses by royal fathers, special guest dignitaries, and Jama’at academic merit awards.',
+        highlight: 'Annual Progress Report by The Respected Amir Sahib, followed by AMJN Academic Merit Awards coordinated by Respected Engr. Tajudeen Oladoja Sahib.',
       },
       {
         day: 'Day 3 (Sunday, Dec 20)',
-        time: '6:30 AM – 7:40 AM',
-        session: 'Closing Session & Final Concluding Address',
+        time: '6:20 AM – 7:40 AM',
+        session: 'Closing Session: Lecture Five & Closing Address',
         location: 'Main Convention Arena',
-        highlight: 'Concluding address and silent prayers led by Amir Sahib, followed by breakfast and safe departure.',
+        highlight: 'Lecture Five by Respected Prof. AbdurRahman Abdullah Sahib, followed by Closing Address and Closing Prayers led by The Respected Amir Sahib.',
       },
     ],
     practicalTips: [

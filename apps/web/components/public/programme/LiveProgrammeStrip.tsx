@@ -38,24 +38,24 @@ const PRESETS: SimulationPreset[] = [
   },
   {
     id: "sat-keynote",
-    name: "Sat 10:40 AM · Keynote Lecture (Justice)",
+    name: "Sat 10:50 AM · Keynote Lecture Two (Justice)",
     dayId: "saturday",
-    timeDisplay: "Saturday 10:45 AM",
-    simulatedWATDate: "2026-12-19T10:45:00+01:00",
+    timeDisplay: "Saturday 10:55 AM",
+    simulatedWATDate: "2026-12-19T10:55:00+01:00",
   },
   {
     id: "sat-qa",
-    name: "Sat 8:30 PM · Faith & Science Q&A",
+    name: "Sat 8:00 PM · Questions & Answer Session",
     dayId: "saturday",
-    timeDisplay: "Saturday 8:40 PM",
-    simulatedWATDate: "2026-12-19T20:40:00+01:00",
+    timeDisplay: "Saturday 8:15 PM",
+    simulatedWATDate: "2026-12-19T20:15:00+01:00",
   },
   {
     id: "sun-closing",
-    name: "Sun 6:40 AM · Concluding Session",
+    name: "Sun 6:20 AM · Lecture Five & Closing",
     dayId: "sunday",
-    timeDisplay: "Sunday 6:45 AM",
-    simulatedWATDate: "2026-12-20T06:45:00+01:00",
+    timeDisplay: "Sunday 6:25 AM",
+    simulatedWATDate: "2026-12-20T06:25:00+01:00",
   },
 ];
 

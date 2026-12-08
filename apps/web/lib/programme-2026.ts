@@ -34,7 +34,7 @@ export interface ProgrammeDay {
 export const JALSA_2026_META = {
   organization: "Ahmadiyya Muslim Jama’at of Nigeria",
   eventTitle: "72nd Jalsa Salana",
-  datesDisplay: "18th, 19th & 20th December 2026",
+  datesDisplay: "18th, 19th and 20th December 2026",
   venue: "Jamia Ahmadiyya Ilaro, Ogun State",
   theme:
     "Observing Justice and Human Rights: The foundation for true Global Peace",
@@ -80,7 +80,7 @@ export const PROGRAMME_DAYS: ProgrammeDay[] = [
         time: "6:00 AM – 6:15 AM",
         session: "Morning Worship",
         category: "Lecture",
-        title: "Morning Dars",
+        title: "Dars Topic",
         topic:
           "“Love for All, Hatred for None: Championing Universal Human Rights and Dignity”",
         facilitator:
@@ -105,9 +105,9 @@ export const PROGRAMME_DAYS: ProgrammeDay[] = [
         time: "12:30 PM",
         session: "Jumu’ah Services",
         category: "Prayer",
-        title: "Preparation for Salatul Jumu’ah & First Adhan",
+        title: "Preparation for Salatul Jumu’ah",
         facilitator:
-          "Respected Hafiz Rufai Saleem Ahmad Sahib, Jamia Ahmadiyya Nigeria",
+          "First Adhan: Respected Hafiz Rufai Saleem Ahmad Sahib, Jamia Ahmadiyya Nigeria",
       },
       {
         id: "f8",
@@ -578,8 +578,8 @@ export const PROGRAMME_DAYS: ProgrammeDay[] = [
         session: "Closing Session",
         category: "Lecture",
         title: "Lecture Five",
-        arabic: "انَّ اللّٰہَ یَاۡمُرُکُمۡ اَنۡ تُؤَدُّوا الۡاَمٰنٰتِ اِلٰۤی اَہۡلِہَا",
-        topic: "“انَّ اللّٰہَ یَاۡمُرُکُمۡ اَنۡ تُؤَدُّوا الۡاَمٰنٰتِ اِلٰۤی اَہۡلِہَا” : Key to National Growth and Development",
+        arabic: "إِنَّ اللّٰهَ يَأْمُرُكُمْ أَنْ تُؤَدُّوا الْأَمٰنٰتِ إِلٰۤى أَهْلِهَا",
+        topic: "“إِنَّ اللّٰهَ يَأْمُرُكُمْ أَنْ تُؤَدُّوا الْأَمٰنٰتِ إِلٰۤى أَهْلِهَا” : Key to National Growth and Development",
         facilitator:
           "Respected Prof. AbdurRahman Abdullah Sahib – Vice Chancellor, Minaret University, Ikirun",
         highlight: true,
