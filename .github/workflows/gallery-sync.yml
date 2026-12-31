@@ -1,0 +1,60 @@
+name: Event Gallery Sync (Drive -> R2)
+
+on:
+  schedule:
+    # Daily sync off-season (adjust to */15 * * * * during active Jalsa days)
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      event_slug:
+        description: 'GalleryEvent slug to sync (e.g. jalsa-2026)'
+        required: true
+        default: 'jalsa-2026'
+      allow_mass_delete:
+        description: 'Bypass >20% mass-deletion circuit breaker (use only after verifying Drive deletions)'
+        required: false
+        default: 'false'
+
+concurrency:
+  group: gallery-sync-${{ github.event.inputs.event_slug || 'jalsa-2026' }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync Google Drive to Cloudflare R2
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        working-directory: scripts/gallery-sync
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install isolated sync worker dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run Drive -> sharp -> R2 sync
+        env:
+          GALLERY_API_BASE_URL: ${{ secrets.GALLERY_API_BASE_URL }}
+          GALLERY_SYNC_TOKEN: ${{ secrets.GALLERY_SYNC_TOKEN }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_PUBLIC_BASE_URL: ${{ secrets.R2_PUBLIC_BASE_URL }}
+          GALLERY_EVENT_SLUG: ${{ github.event.inputs.event_slug || 'jalsa-2026' }}
+          GALLERY_TRIGGERED_BY: ${{ github.event_name == 'schedule' && 'CRON' || 'ADMIN' }}
+          ALLOW_MASS_DELETE: ${{ github.event.inputs.allow_mass_delete || 'false' }}
+        run: npm run sync

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Camera, Plus, Trash2, Calendar, User, Film, Image as ImageIcon, ExternalLink } from 'lucide-react';
+import DriveGalleryManager from '@/components/admin/DriveGalleryManager';
 
 export default function AdminGalleriesPage() {
   const [galleries, setGalleries] = useState<any[]>([]);
@@ -10,6 +11,7 @@ export default function AdminGalleriesPage() {
   const [mediaList, setMediaList] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
+  const [activeTab, setActiveTab] = useState<'drive' | 'legacy'>('drive');
 
   // Form state
   const [title, setTitle] = useState('');
@@ -127,17 +129,50 @@ export default function AdminGalleriesPage() {
         <div>
           <h1 className="text-2xl font-serif font-bold text-charcoal">Photo & Video Galleries</h1>
           <p className="text-sm text-gray-500 mt-1">
-            Curate photo essays, convention proceedings, and documentary albums across Jalsa editions.
+            Manage Google Drive-synced event galleries (R2 WebP) and historical manual photo albums.
           </p>
         </div>
+        {activeTab === 'legacy' && (
+          <button
+            onClick={() => setShowModal(true)}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-lg text-xs font-bold transition-colors shadow-sm"
+          >
+            <Plus className="w-4 h-4" />
+            <span>New Photo Album</span>
+          </button>
+        )}
+      </div>
+
+      {/* Mode Switch Tabs */}
+      <div className="flex items-center gap-2 border-b border-gray-200">
         <button
-          onClick={() => setShowModal(true)}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-lg text-xs font-bold transition-colors shadow-sm"
+          type="button"
+          onClick={() => setActiveTab('drive')}
+          className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${
+            activeTab === 'drive'
+              ? 'border-teal text-teal'
+              : 'border-transparent text-gray-500 hover:text-charcoal'
+          }`}
         >
-          <Plus className="w-4 h-4" />
-          <span>New Photo Album</span>
+          Drive Sync Events (PRD v2.1)
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('legacy')}
+          className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${
+            activeTab === 'legacy'
+              ? 'border-teal text-teal'
+              : 'border-transparent text-gray-500 hover:text-charcoal'
+          }`}
+        >
+          Manual Archives ({galleries.length})
         </button>
       </div>
+
+      {activeTab === 'drive' ? (
+        <DriveGalleryManager editions={editions} />
+      ) : (
+        <>
 
       {/* Galleries List */}
       {loading ? (
@@ -385,6 +420,8 @@ export default function AdminGalleriesPage() {
             </form>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );

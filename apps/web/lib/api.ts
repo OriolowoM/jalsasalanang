@@ -75,13 +75,50 @@ export async function getSpeechBySlug(slug: string) {
   return fetchApi(`/speeches/${slug}`);
 }
 
-// Galleries API
+// Galleries API (Legacy Manual Archives)
 export async function getGalleries() {
   return fetchApi('/galleries');
 }
 
 export async function getGalleryBySlug(slug: string) {
   return fetchApi(`/galleries/${slug}`);
+}
+
+// Drive-Synced Event Gallery API (PRD v2.1)
+function withTimeoutSignal(ms = 3500): AbortSignal | undefined {
+  if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+    return AbortSignal.timeout(ms);
+  }
+  return undefined;
+}
+
+export async function getGalleryEvents() {
+  return fetchApi('/gallery/events', { signal: withTimeoutSignal(4000) });
+}
+
+export async function getGalleryEventStructure(eventSlug: string) {
+  return fetchApi(`/gallery/${encodeURIComponent(eventSlug)}/structure`, {
+    signal: withTimeoutSignal(4000),
+  });
+}
+
+export async function getGallerySessionMedia(
+  eventSlug: string,
+  daySlug: string,
+  categorySlug: string,
+  page = 1,
+  limit = 40
+) {
+  return fetchApi(
+    `/gallery/${encodeURIComponent(eventSlug)}/${encodeURIComponent(daySlug)}/${encodeURIComponent(categorySlug)}/media?page=${page}&limit=${limit}`,
+    { signal: withTimeoutSignal(5000) }
+  );
+}
+
+export async function getGalleryPhotoByDriveId(driveFileId: string) {
+  return fetchApi(`/gallery/media/${encodeURIComponent(driveFileId)}`, {
+    signal: withTimeoutSignal(3500),
+  });
 }
 
 // Categories API

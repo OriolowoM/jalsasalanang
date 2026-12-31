@@ -2,7 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['localhost', '127.0.0.1'],
+    domains: ['localhost', '127.0.0.1', 'media.jalsasalana.ng'],
     unoptimized: true,
   },
   async redirects() {
@@ -52,6 +52,17 @@ const nextConfig = {
         source: '/author/:slug',
         destination: '/articles',
         permanent: false,
+      },
+      // Canonical gallery route protection (PRD v2.1)
+      {
+        source: '/gallery',
+        destination: '/galleries',
+        permanent: true,
+      },
+      {
+        source: '/gallery/:path*',
+        destination: '/galleries/:path*',
+        permanent: true,
       },
       // Admin and login protection
       {

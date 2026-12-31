@@ -91,25 +91,71 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Dynamic published article slugs (if DB / API reachable)
+  // Dynamic published article slugs and active event gallery routes (if DB / API reachable)
+  const dynamicEntries: MetadataRoute.Sitemap = [];
+  const apiUrl = process.env.INTERNAL_API_URL || `${BASE_URL}/api/v1`;
+
   try {
-    const apiUrl = process.env.INTERNAL_API_URL || `${BASE_URL}/api/v1`;
     const res = await fetch(`${apiUrl}/articles?limit=100`, { next: { revalidate: 3600 } }).catch(() => null);
     if (res && res.ok) {
       const data = await res.json();
       if (data?.data && Array.isArray(data.data)) {
-        const articleEntries: MetadataRoute.Sitemap = data.data.map((art: any) => ({
-          url: `${BASE_URL}/articles/${art.slug}`,
-          lastModified: art.updatedAt ? new Date(art.updatedAt) : new Date(),
-          changeFrequency: 'monthly',
-          priority: 0.8,
-        }));
-        return [...staticRoutes, ...articleEntries];
+        for (const art of data.data) {
+          dynamicEntries.push({
+            url: `${BASE_URL}/articles/${art.slug}`,
+            lastModified: art.updatedAt ? new Date(art.updatedAt) : new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+          });
+        }
       }
     }
   } catch (_) {
-    // If during static build or offline, static routes provide full coverage
+    // Offline/static build fallback
   }
 
-  return staticRoutes;
+  try {
+    const eventsRes = await fetch(`${apiUrl}/gallery/events`, { next: { revalidate: 3600 } }).catch(() => null);
+    if (eventsRes && eventsRes.ok) {
+      const eventsJson = await eventsRes.json();
+      const events = Array.isArray(eventsJson?.data) ? eventsJson.data : [];
+      for (const ev of events) {
+        dynamicEntries.push({
+          url: `${BASE_URL}/galleries/${ev.slug}`,
+          lastModified: new Date(),
+          changeFrequency: 'daily',
+          priority: 0.85,
+        });
+        const structRes = await fetch(`${apiUrl}/gallery/${encodeURIComponent(ev.slug)}/structure`, {
+          next: { revalidate: 3600 },
+        }).catch(() => null);
+        if (structRes && structRes.ok) {
+          const structJson = await structRes.json();
+          const days = Array.isArray(structJson?.data?.days) ? structJson.data.days : [];
+          for (const day of days) {
+            dynamicEntries.push({
+              url: `${BASE_URL}/galleries/${ev.slug}/${day.slug}`,
+              lastModified: new Date(),
+              changeFrequency: 'daily',
+              priority: 0.75,
+            });
+            for (const session of day.sessions || []) {
+              if (session.photoCount > 0) {
+                dynamicEntries.push({
+                  url: `${BASE_URL}/galleries/${ev.slug}/${day.slug}/${session.slug}`,
+                  lastModified: new Date(),
+                  changeFrequency: 'weekly',
+                  priority: 0.7,
+                });
+              }
+            }
+          }
+        }
+      }
+    }
+  } catch (_) {
+    // Offline/static build fallback
+  }
+
+  return [...staticRoutes, ...dynamicEntries];
 }

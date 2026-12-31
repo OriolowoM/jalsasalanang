@@ -246,6 +246,7 @@ model JalsaEdition {
   articles       Article[]
   speeches       Speech[]
   galleries      Gallery[]
+  galleryEvents  GalleryEvent[]
   media          Media[]
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
@@ -550,5 +551,155 @@ model ConciergeQuery {
   @@index([sessionId])
   @@index([createdAt])
   @@map("concierge_queries")
+}
+
+// -------------------------------------------------------------
+// Drive-Synced Event Gallery Module (PRD v2.1)
+// -------------------------------------------------------------
+
+enum GalleryCategoryLevel {
+  DAY
+  SESSION
+}
+
+enum GallerySyncTrigger {
+  CRON
+  ADMIN
+  CLI
+}
+
+enum GallerySyncStatus {
+  RUNNING
+  SUCCESS
+  PARTIAL
+  FAILED
+}
+
+model GalleryEvent {
+  id                  String            @id @default(cuid())
+  slug                String            @unique @db.VarChar(100)
+  title               String            @db.VarChar(150)
+  subtitle            String?           @db.VarChar(255)
+  driveFolderId       String            @unique @db.VarChar(128) @map("drive_folder_id")
+  heroDriveFileId     String?           @db.VarChar(128) @map("hero_drive_file_id")
+  editionId           String?           @map("edition_id")
+  edition             JalsaEdition?     @relation(fields: [editionId], references: [id], onDelete: SetNull)
+  isActive            Boolean           @default(true) @map("is_active")
+  approvalRequired    Boolean           @default(false) @map("approval_required")
+  excludedFolderNames Json?             @map("excluded_folder_names")
+  dayOrderMap         Json?             @map("day_order_map")
+  createdAt           DateTime          @default(now()) @map("created_at")
+  updatedAt           DateTime          @updatedAt @map("updated_at")
+
+  categories          GalleryCategory[]
+  media               GalleryMedia[]
+  syncLogs            GallerySyncLog[]
+  syncLock            GallerySyncLock?
+
+  @@index([isActive])
+  @@index([editionId])
+  @@map("gallery_events")
+}
+
+model GalleryCategory {
+  id                  String               @id @default(cuid())
+  eventId             String               @map("event_id")
+  event               GalleryEvent         @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  parentId            String?              @map("parent_id")
+  parent              GalleryCategory?     @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children            GalleryCategory[]    @relation("CategoryTree")
+  parentKey           String               @default("ROOT") @db.VarChar(64) @map("parent_key")
+  level               GalleryCategoryLevel
+  slug                String               @db.VarChar(120)
+  driveName           String               @db.VarChar(150) @map("drive_name")
+  displayNameOverride String?              @db.VarChar(150) @map("display_name_override")
+  driveFolderId       String               @unique @db.VarChar(128) @map("drive_folder_id")
+  autoCoverFileId     String?              @db.VarChar(128) @map("auto_cover_file_id")
+  customCoverFileId   String?              @db.VarChar(128) @map("custom_cover_file_id")
+  sortOrder           Int                  @default(0) @map("sort_order")
+  sortOrderLocked     Boolean              @default(false) @map("sort_order_locked")
+  photoCount          Int                  @default(0) @map("photo_count")
+  isDeletedInDrive    Boolean              @default(false) @map("is_deleted_in_drive")
+  isHiddenByAdmin     Boolean              @default(false) @map("is_hidden_by_admin")
+  lastSyncedAt        DateTime?            @map("last_synced_at")
+  createdAt           DateTime             @default(now()) @map("created_at")
+  updatedAt           DateTime             @updatedAt @map("updated_at")
+
+  media               GalleryMedia[]
+
+  @@unique([eventId, parentKey, slug])
+  @@index([eventId, level, isDeletedInDrive, isHiddenByAdmin, sortOrder])
+  @@index([parentId])
+  @@map("gallery_categories")
+}
+
+model GalleryMedia {
+  id                String          @id @default(cuid())
+  eventId           String          @map("event_id")
+  event             GalleryEvent    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  categoryId        String          @map("category_id")
+  category          GalleryCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  driveFileId       String          @unique @db.VarChar(128) @map("drive_file_id")
+  fileName          String          @db.VarChar(255) @map("file_name")
+  mimeType          String          @db.VarChar(100) @map("mime_type")
+  md5Checksum       String?         @db.VarChar(64) @map("md5_checksum")
+  width             Int
+  height            Int
+  fileSize          BigInt?         @map("file_size")
+  thumbUrl          String          @db.VarChar(500) @map("thumb_url")
+  largeUrl          String          @db.VarChar(500) @map("large_url")
+  ogUrl             String          @db.VarChar(500) @map("og_url")
+  sortOrder         Int             @default(0) @map("sort_order")
+  capturedAt        DateTime?       @map("captured_at")
+  driveCreatedAt    DateTime?       @map("drive_created_at")
+  driveModifiedAt   DateTime?       @map("drive_modified_at")
+  isDuplicate       Boolean         @default(false) @map("is_duplicate")
+  duplicateOfFileId String?         @db.VarChar(128) @map("duplicate_of_file_id")
+  isDeletedInDrive  Boolean         @default(false) @map("is_deleted_in_drive")
+  isHiddenByAdmin   Boolean         @default(false) @map("is_hidden_by_admin")
+  r2PurgeAfter      DateTime?       @map("r2_purge_after")
+  createdAt         DateTime        @default(now()) @map("created_at")
+  updatedAt         DateTime        @updatedAt @map("updated_at")
+
+  @@index([eventId, isDeletedInDrive, isHiddenByAdmin, isDuplicate])
+  @@index([categoryId, isDeletedInDrive, isHiddenByAdmin, isDuplicate, sortOrder])
+  @@index([categoryId, md5Checksum])
+  @@index([r2PurgeAfter])
+  @@map("gallery_media")
+}
+
+model GallerySyncLog {
+  id                    String             @id @default(cuid())
+  eventId               String             @map("event_id")
+  event                 GalleryEvent       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  runId                 String             @unique @db.VarChar(64) @map("run_id")
+  triggeredBy           GallerySyncTrigger @default(ADMIN) @map("triggered_by")
+  status                GallerySyncStatus
+  foldersScanned        Int                @default(0) @map("folders_scanned")
+  filesSynced           Int                @default(0) @map("files_synced")
+  filesSkippedUnchanged Int                @default(0) @map("files_skipped_unchanged")
+  duplicatesSkipped     Int                @default(0) @map("duplicates_skipped")
+  unsupportedSkipped    Int                @default(0) @map("unsupported_skipped")
+  failedCount           Int                @default(0) @map("failed_count")
+  errorSummary          String?            @db.Text @map("error_summary")
+  details               Json?
+  heartbeatAt           DateTime           @default(now()) @map("heartbeat_at")
+  startedAt             DateTime           @default(now()) @map("started_at")
+  finishedAt            DateTime?          @map("finished_at")
+
+  @@index([eventId, startedAt])
+  @@index([status])
+  @@map("gallery_sync_logs")
+}
+
+model GallerySyncLock {
+  eventId     String       @id @map("event_id")
+  event       GalleryEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  runId       String       @db.VarChar(64) @map("run_id")
+  lockedAt    DateTime     @default(now()) @map("locked_at")
+  heartbeatAt DateTime     @default(now()) @map("heartbeat_at")
+  expiresAt   DateTime     @map("expires_at")
+
+  @@map("gallery_sync_locks")
 }
 

@@ -17,7 +17,8 @@
     "build:web": "npm --workspace=apps/web run build",
     "db:generate": "npx prisma generate",
     "db:push": "npx prisma db push",
-    "db:seed": "node prisma/seed/seed.js"
+    "db:seed": "node prisma/seed/seed.js",
+    "gallery:sync": "npm --prefix scripts/gallery-sync run sync"
   },
   "devDependencies": {
     "concurrently": "^9.1.0",
