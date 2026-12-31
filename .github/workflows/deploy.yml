@@ -42,6 +42,8 @@ jobs:
           DATABASE_URL: 'mysql://ahmabumi_jalsauser:dummy_password@localhost:3306/ahmabumi_jalsa'
         run: |
           npx prisma generate
+          mkdir -p prisma/client
+          cp -r node_modules/.prisma/client/. prisma/client/
 
       - name: Build Express API Backend
         run: |

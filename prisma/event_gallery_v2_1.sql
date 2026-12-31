@@ -3,22 +3,22 @@
 -- Ready-to-import phpMyAdmin / MySQL migration (adds 5 new tables only).
 -- Does NOT modify or drop any existing tables.
 --
--- BEFORE IMPORTING:
---   Check `JalsaEdition.id` column length in phpMyAdmin:
---     SHOW COLUMNS FROM `JalsaEdition` LIKE 'id';
---   This script uses VARCHAR(100) to match prisma/schema.sql.
---   If your live `JalsaEdition.id` is VARCHAR(191), change `edition_id`
---   in `gallery_events` below from VARCHAR(100) to VARCHAR(191).
+-- Verified against live MySQL:
+--   - `JalsaEdition.id` is VARCHAR(191) utf8mb4_unicode_ci on MyISAM.
+--   - MyISAM cannot be referenced by an InnoDB FOREIGN KEY (errno 150), so
+--     `edition_id` is indexed without a cross-table FK constraint (Prisma
+--     relations still work normally; all internal gallery_* tables remain
+--     InnoDB with full ON DELETE CASCADE integrity).
 -- ============================================================================
 
 CREATE TABLE IF NOT EXISTS `gallery_events` (
-    `id` VARCHAR(100) NOT NULL,
+    `id` VARCHAR(191) NOT NULL,
     `slug` VARCHAR(100) NOT NULL,
     `title` VARCHAR(150) NOT NULL,
     `subtitle` VARCHAR(255) NULL,
     `drive_folder_id` VARCHAR(128) NOT NULL,
     `hero_drive_file_id` VARCHAR(128) NULL,
-    `edition_id` VARCHAR(100) NULL,
+    `edition_id` VARCHAR(191) NULL,
     `is_active` BOOLEAN NOT NULL DEFAULT true,
     `approval_required` BOOLEAN NOT NULL DEFAULT false,
     `excluded_folder_names` JSON NULL,
@@ -30,16 +30,13 @@ CREATE TABLE IF NOT EXISTS `gallery_events` (
     UNIQUE INDEX `gallery_events_drive_folder_id_key`(`drive_folder_id`),
     INDEX `gallery_events_is_active_idx`(`is_active`),
     INDEX `gallery_events_edition_id_idx`(`edition_id`),
-    PRIMARY KEY (`id`),
-    CONSTRAINT `gallery_events_edition_id_fkey`
-      FOREIGN KEY (`edition_id`) REFERENCES `JalsaEdition`(`id`)
-      ON DELETE SET NULL ON UPDATE CASCADE
+    PRIMARY KEY (`id`)
 ) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `gallery_categories` (
-    `id` VARCHAR(100) NOT NULL,
-    `event_id` VARCHAR(100) NOT NULL,
-    `parent_id` VARCHAR(100) NULL,
+    `id` VARCHAR(191) NOT NULL,
+    `event_id` VARCHAR(191) NOT NULL,
+    `parent_id` VARCHAR(191) NULL,
     `parent_key` VARCHAR(64) NOT NULL DEFAULT 'ROOT',
     `level` ENUM('DAY', 'SESSION') NOT NULL,
     `slug` VARCHAR(120) NOT NULL,
@@ -71,9 +68,9 @@ CREATE TABLE IF NOT EXISTS `gallery_categories` (
 ) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `gallery_media` (
-    `id` VARCHAR(100) NOT NULL,
-    `event_id` VARCHAR(100) NOT NULL,
-    `category_id` VARCHAR(100) NOT NULL,
+    `id` VARCHAR(191) NOT NULL,
+    `event_id` VARCHAR(191) NOT NULL,
+    `category_id` VARCHAR(191) NOT NULL,
     `drive_file_id` VARCHAR(128) NOT NULL,
     `file_name` VARCHAR(255) NOT NULL,
     `mime_type` VARCHAR(100) NOT NULL,
@@ -111,8 +108,8 @@ CREATE TABLE IF NOT EXISTS `gallery_media` (
 ) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `gallery_sync_logs` (
-    `id` VARCHAR(100) NOT NULL,
-    `event_id` VARCHAR(100) NOT NULL,
+    `id` VARCHAR(191) NOT NULL,
+    `event_id` VARCHAR(191) NOT NULL,
     `run_id` VARCHAR(64) NOT NULL,
     `triggered_by` ENUM('CRON', 'ADMIN', 'CLI') NOT NULL DEFAULT 'ADMIN',
     `status` ENUM('RUNNING', 'SUCCESS', 'PARTIAL', 'FAILED') NOT NULL,
@@ -138,7 +135,7 @@ CREATE TABLE IF NOT EXISTS `gallery_sync_logs` (
 ) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `gallery_sync_locks` (
-    `event_id` VARCHAR(100) NOT NULL,
+    `event_id` VARCHAR(191) NOT NULL,
     `run_id` VARCHAR(64) NOT NULL,
     `locked_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `heartbeat_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),

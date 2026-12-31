@@ -66,8 +66,41 @@ if (process.platform === 'linux') {
     'libquery_engine-debian-openssl-1.1.x.so.node',
   ];
 
-  // 1. Sync all engine files to virtual environment if present
+  // 1. Sync generated Prisma Client JS/schema/runtime files and engines to virtual environment
+  const syncPrismaDir = (srcDir, dstDir) => {
+    if (!fs.existsSync(srcDir)) return;
+    if (!fs.existsSync(dstDir)) {
+      try { fs.mkdirSync(dstDir, { recursive: true }); } catch (_) { return; }
+    }
+    const entries = fs.readdirSync(srcDir, { withFileTypes: true });
+    for (const entry of entries) {
+      if (entry.name.endsWith('.dll.node')) continue;
+      if (entry.name.endsWith('.so.node')) continue; // engines synced with chmod below
+      const srcPath = path.join(srcDir, entry.name);
+      const dstPath = path.join(dstDir, entry.name);
+      try {
+        if (entry.isDirectory()) {
+          syncPrismaDir(srcPath, dstPath);
+        } else if (entry.isFile()) {
+          const srcBuf = fs.readFileSync(srcPath);
+          const needsCopy = !fs.existsSync(dstPath) || !fs.readFileSync(dstPath).equals(srcBuf);
+          if (needsCopy) {
+            fs.writeFileSync(dstPath, srcBuf);
+            console.log(`[Jalsa Unified Server] Synced Prisma client file: ${entry.name}`);
+          }
+        }
+      } catch (copyErr) {
+        console.warn(`[Jalsa Unified Server] Prisma client sync notice for ${entry.name}:`, copyErr.message);
+      }
+    }
+  };
+
+  const localClientDir = path.resolve(__dirname, 'node_modules/.prisma/client');
+  if (fs.existsSync(localClientDir)) {
+    syncPrismaDir(clientDir, localClientDir);
+  }
   if (fs.existsSync(venvClientDir)) {
+    syncPrismaDir(clientDir, venvClientDir);
     for (const name of engineNames) {
       const candidateSources = [
         path.join(enginesDir, name),
