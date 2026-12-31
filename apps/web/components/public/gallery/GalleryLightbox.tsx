@@ -48,6 +48,7 @@ export default function GalleryLightbox({
 }: GalleryLightboxProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const fullImgRef = useRef<HTMLImageElement | null>(null);
   const [imgLoaded, setImgLoaded] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
   const [copiedToast, setCopiedToast] = useState(false);
@@ -58,7 +59,8 @@ export default function GalleryLightbox({
   const touchStartRef = useRef<{ x: number; y: number; dist: number; scale: number } | null>(null);
 
   useEffect(() => {
-    setImgLoaded(false);
+    const alreadyLoaded = Boolean(fullImgRef.current?.complete && fullImgRef.current.naturalWidth > 0);
+    setImgLoaded(alreadyLoaded);
     setScale(1);
     setDragY(0);
   }, [photo.driveFileId]);
@@ -72,10 +74,12 @@ export default function GalleryLightbox({
     });
   }, [prevPhoto?.largeUrl, nextPhoto?.largeUrl]);
 
-  // Body scroll lock + focus management + keyboard navigation
+  // Body + html scroll lock (prevents right-edge scrollbar strip) + focus management + keyboard nav
   useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     closeBtnRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -109,7 +113,8 @@ export default function GalleryLightbox({
 
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [canGoNext, canGoPrev, onClose, onNext, onPrev]);
@@ -215,7 +220,7 @@ export default function GalleryLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`${sessionLabel} — Photo ${index + 1} of ${total}`}
-      className="fixed inset-0 z-50 flex flex-col bg-[#0c0a09]/95 backdrop-blur-md text-white select-none"
+      className="fixed inset-0 h-[100dvh] w-full z-50 flex flex-col bg-[#0c0a09]/95 backdrop-blur-md text-white select-none overflow-hidden"
     >
       {/* Top Bar */}
       <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-gradient-to-b from-black/70 to-transparent z-10">
@@ -232,7 +237,7 @@ export default function GalleryLightbox({
           type="button"
           onClick={onClose}
           aria-label="Close photo viewer"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors focus:outline-none focus:ring-2 focus:ring-lime"
+          className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors focus:outline-none focus:ring-2 focus:ring-lime"
         >
           <X className="w-5 h-5" />
         </button>
@@ -253,7 +258,7 @@ export default function GalleryLightbox({
             type="button"
             onClick={onPrev}
             aria-label="Previous photo"
-            className="hidden sm:inline-flex absolute left-4 top-1/2 -translate-y-1/2 z-10 h-12 w-12 items-center justify-center rounded-full bg-black/50 hover:bg-black/80 border border-white/15 text-white transition-colors focus:outline-none focus:ring-2 focus:ring-lime"
+            className="inline-flex absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-black/45 hover:bg-black/80 border border-white/15 text-white/90 transition-colors focus:outline-none focus:ring-2 focus:ring-lime"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
@@ -264,23 +269,28 @@ export default function GalleryLightbox({
             transform: `translate3d(0, ${dragY}px, 0) scale(${scale})`,
             opacity: dragY > 0 ? Math.max(0.45, 1 - dragY / 320) : 1,
           }}
-          className="relative max-w-full max-h-full flex items-center justify-center transition-transform duration-100 ease-out"
+          className="relative max-h-[76dvh] sm:max-h-[80vh] max-w-[94vw] sm:max-w-[85vw] flex items-center justify-center transition-transform duration-100 ease-out"
           onDoubleClick={() => setScale((s) => (s > 1 ? 1 : 2))}
         >
           {!imgLoaded && (
             <img
               src={photo.thumbUrl}
+              width={photo.width || undefined}
+              height={photo.height || undefined}
               alt=""
               aria-hidden="true"
-              className="max-h-[75vh] max-w-[92vw] object-contain blur-sm opacity-70"
+              className="w-auto h-auto max-h-[76dvh] sm:max-h-[80vh] max-w-[94vw] sm:max-w-[85vw] object-contain blur-sm opacity-75 rounded-sm"
             />
           )}
           <img
+            ref={fullImgRef}
             src={photo.largeUrl}
+            width={photo.width || undefined}
+            height={photo.height || undefined}
             alt={photo.altText}
             onLoad={() => setImgLoaded(true)}
-            className={`max-h-[76vh] sm:max-h-[80vh] max-w-[95vw] sm:max-w-[85vw] object-contain rounded-sm shadow-2xl transition-opacity duration-200 ${
-              imgLoaded ? 'opacity-100' : 'opacity-0 absolute'
+            className={`w-auto h-auto max-h-[76dvh] sm:max-h-[80vh] max-w-[94vw] sm:max-w-[85vw] object-contain rounded-sm shadow-2xl transition-opacity duration-200 ${
+              imgLoaded ? 'opacity-100' : 'opacity-0 absolute inset-0 m-auto'
             }`}
           />
         </div>
@@ -290,7 +300,7 @@ export default function GalleryLightbox({
             type="button"
             onClick={onNext}
             aria-label="Next photo"
-            className="hidden sm:inline-flex absolute right-4 top-1/2 -translate-y-1/2 z-10 h-12 w-12 items-center justify-center rounded-full bg-black/50 hover:bg-black/80 border border-white/15 text-white transition-colors focus:outline-none focus:ring-2 focus:ring-lime"
+            className="inline-flex absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-black/45 hover:bg-black/80 border border-white/15 text-white/90 transition-colors focus:outline-none focus:ring-2 focus:ring-lime"
           >
             <ChevronRight className="w-6 h-6" />
           </button>
@@ -319,12 +329,12 @@ export default function GalleryLightbox({
         </div>
       )}
 
-      {/* Thumb-Reach Bottom Floating Action Bar */}
+      {/* Thumb-Reach Bottom Floating Action Bar (44px+ accessible touch targets) */}
       <div className="flex items-center justify-center px-4 pb-5 pt-2 z-10">
-        <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-black/65 backdrop-blur-md border border-white/15 px-2.5 py-2 shadow-2xl">
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-black/70 backdrop-blur-md border border-white/15 px-2.5 py-2 shadow-2xl">
           <a
             href={downloadUrl}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal hover:bg-teal-500 text-white text-xs font-display font-bold transition-colors"
+            className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-teal hover:bg-teal-500 text-white text-xs font-display font-bold transition-colors"
           >
             <Download className="w-4 h-4" />
             <span>Download</span>
@@ -333,7 +343,7 @@ export default function GalleryLightbox({
           <button
             type="button"
             onClick={handleShare}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-display font-bold transition-colors"
+            className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-display font-bold transition-colors"
           >
             {copiedToast ? (
               <>
@@ -353,7 +363,7 @@ export default function GalleryLightbox({
             onClick={() => setShowInfo((v) => !v)}
             aria-pressed={showInfo}
             aria-label="Toggle photo details"
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-display font-bold transition-colors ${
+            className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3.5 py-2.5 rounded-full text-xs font-display font-bold transition-colors ${
               showInfo ? 'bg-gold text-forest-950' : 'bg-white/10 hover:bg-white/20 text-white'
             }`}
           >

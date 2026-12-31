@@ -83,18 +83,29 @@ function PhotoTile({
   item,
   index,
   style,
-  priority,
+  eager,
+  highPriority,
   onClick,
 }: {
   item: GalleryMediaItem;
   index: number;
   style?: React.CSSProperties;
-  priority: boolean;
+  eager: boolean;
+  highPriority: boolean;
   onClick: (el: HTMLButtonElement | null) => void;
 }) {
   const [loaded, setLoaded] = useState(false);
   const [errored, setErrored] = useState(false);
   const btnRef = useRef<HTMLButtonElement | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  // Catch images that finished decoding before React hydration attached onLoad
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [item.thumbUrl]);
 
   return (
     <button
@@ -119,16 +130,17 @@ function PhotoTile({
         </div>
       ) : (
         <img
+          ref={imgRef}
           src={item.thumbUrl}
           alt={item.altText}
           width={item.width}
           height={item.height}
-          loading={priority ? 'eager' : 'lazy'}
+          loading={eager ? 'eager' : 'lazy'}
           decoding="async"
-          fetchPriority={priority ? 'high' : 'auto'}
+          fetchPriority={highPriority ? 'high' : 'auto'}
           onLoad={() => setLoaded(true)}
           onError={() => setErrored(true)}
-          className={`h-full w-full object-cover object-[50%_20%] transition-all duration-[200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${
+          className={`h-full w-full object-cover object-[50%_14%] transition-all duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${
             loaded ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -195,7 +207,8 @@ export default function JustifiedPhotoGrid({
               key={item.driveFileId}
               item={item}
               index={index}
-              priority={index < 4}
+              eager={index < 12}
+              highPriority={index < 4}
               style={{ aspectRatio: `${item.width || 3} / ${item.height || 2}` }}
               onClick={(el) => onPhotoClick(item, index, el)}
             />
@@ -210,7 +223,8 @@ export default function JustifiedPhotoGrid({
                   key={item.driveFileId}
                   item={item}
                   index={index}
-                  priority={index < 4}
+                  eager={index < 12}
+                  highPriority={index < 4}
                   style={{ width, height }}
                   onClick={(el) => onPhotoClick(item, index, el)}
                 />

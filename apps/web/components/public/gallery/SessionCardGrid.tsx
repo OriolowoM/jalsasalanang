@@ -35,9 +35,8 @@ export default function SessionCardGrid({ eventSlug, day }: SessionCardGridProps
             <img
               src={session.coverThumbUrl}
               alt={`${session.name} — ${day.name}`}
-              loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover object-[50%_20%] transition-transform duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              className="w-full h-full object-cover object-[50%_12%] transition-transform duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-forest-900 to-teal-800 text-white/40">

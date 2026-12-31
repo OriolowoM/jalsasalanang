@@ -138,7 +138,7 @@ export default function MastheadHeader() {
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
-              className="p-2 sm:px-3.5 sm:py-2 rounded-full border border-surface-border/80 hover:border-teal/40 text-ink-muted hover:text-forest transition-all text-xs font-semibold bg-surface-bg hover:bg-white shadow-soft"
+              className="inline-flex items-center whitespace-nowrap flex-shrink-0 p-2 sm:px-3.5 sm:py-2 rounded-full border border-surface-border/80 hover:border-teal/40 text-ink-muted hover:text-forest transition-all text-xs font-semibold bg-surface-bg hover:bg-white shadow-soft"
               title="Search publication"
               aria-label="Search"
             >
